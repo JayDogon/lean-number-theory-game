@@ -1,0 +1,62 @@
+{
+  "world": "Escape",
+  "level": 4,
+  "statement": "NTGame.largerPrime",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hpos := Nat.factorial_pos n",
+        "obtain ⟨p, hp, hpd⟩ := primeFactor (Nat.factorial n + 1) (by omega)",
+        "exact ⟨p, factorialEscape n p hp hpd, hp⟩"
+      ]
+    },
+    {
+      "name": "refine",
+      "steps": [
+        "obtain ⟨p, hp, hpd⟩ := primeFactor (Nat.factorial n + 1) (by have := Nat.factorial_pos n; omega)",
+        "refine ⟨p, ?_, hp⟩",
+        "exact factorialEscape n p hp hpd"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "size left open",
+      "steps": [
+        "have hpos := Nat.factorial_pos n",
+        "obtain ⟨p, hp, hpd⟩ := primeFactor (Nat.factorial n + 1) (by omega)",
+        "refine ⟨p, ?_, hp⟩"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong order",
+      "steps": [
+        "have hpos := Nat.factorial_pos n",
+        "obtain ⟨p, hp, hpd⟩ := primeFactor (Nat.factorial n + 1) (by omega)",
+        "exact ⟨p, hp, factorialEscape n p hp hpd⟩"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "own statement",
+      "steps": [
+        "exact largerPrime n"
+      ],
+      "expect": "error",
+      "rejects": "largerPrime"
+    }
+  ],
+  "barriers": [
+    {
+      "name": "Nat.exists_infinite_primes",
+      "steps": [
+        "obtain ⟨p, hnp, hp⟩ := Nat.exists_infinite_primes (n + 1)",
+        "exact ⟨p, by omega, hp⟩"
+      ]
+    }
+  ]
+}

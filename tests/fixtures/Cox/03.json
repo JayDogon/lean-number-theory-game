@@ -1,0 +1,77 @@
+{
+  "world": "Cox",
+  "level": 3,
+  "statement": "NTGame.halveTwoNorm",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "unfold Q at h",
+        "have ha2sq : a ^ 2 % 2 = 0 := by omega",
+        "have ha2 : a % 2 = 0 := by\n  rw [int_sq_emod a 2] at ha2sq\n  rcases int_emod_two_cases a with h0 | h1\n  · exact h0\n  · rw [h1] at ha2sq\n    norm_num at ha2sq",
+        "let c := a / 2",
+        "have ha : a = 2 * c := by omega",
+        "refine ⟨b, c, ?_⟩",
+        "unfold Q",
+        "have h2 : 2 * (b ^ 2 + 2 * c ^ 2) = 2 * p := by\n  rw [← h, ha]\n  ring",
+        "linarith"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "unfold Q at h",
+        "have sq0 : a ^ 2 % 2 = 0 := by omega",
+        "have a_even : a % 2 = 0 := by\n  rw [int_sq_emod a 2] at sq0\n  rcases int_emod_two_cases a with e | o\n  · exact e\n  · rw [o] at sq0; omega",
+        "let t := a / 2",
+        "have eq_a : a = 2 * t := by omega",
+        "use b, t",
+        "unfold Q",
+        "have eq2 : 2 * (b ^ 2 + 2 * t ^ 2) = 2 * p := by rw [← h, eq_a]; ring",
+        "omega"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact ⟨b, a / 2, by\n  unfold Q at h\n  unfold Q\n  have ha2sq : a ^ 2 % 2 = 0 := by omega\n  have ha2 : a % 2 = 0 := by\n    rw [int_sq_emod a 2] at ha2sq\n    rcases int_emod_two_cases a with h0 | h1\n    · exact h0\n    · rw [h1] at ha2sq; norm_num at ha2sq\n  let c := a / 2\n  have ha : a = 2 * c := by omega\n  have h2 : 2 * (b ^ 2 + 2 * c ^ 2) = 2 * p := by rw [← h, ha]; ring\n  linarith⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "use b, a / 2"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (halving both coordinates)",
+      "steps": [
+        "use a / 2, b / 2",
+        "unfold Q at *",
+        "linarith"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "simp refused by inventory (script does not prove the level)",
+      "steps": [
+        "simp [Q] at *",
+        "omega"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.halveTwoNorm p a b h"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.halveTwoNorm"
+    }
+  ]
+}

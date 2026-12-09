@@ -1,0 +1,45 @@
+{
+ "world": "FirstSteps",
+ "level": 1,
+ "statement": "NTGame.firstReflection",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "rfl"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "blank",
+   "steps": [],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong move",
+   "steps": [
+    "exact n"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "exact rfl (term, exact not yet unlocked)",
+   "steps": [
+    "exact rfl"
+   ],
+   "expect": "error",
+   "rejects": "exact"
+  },
+  {
+   "name": "simp",
+   "steps": [
+    "simp"
+   ],
+   "expect": "error",
+   "rejects": "simp"
+  }
+ ]
+}

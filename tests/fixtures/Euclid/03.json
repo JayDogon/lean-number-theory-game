@@ -1,0 +1,47 @@
+{
+ "world": "Euclid",
+ "level": 3,
+ "statement": "NTGame.bezout",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "induction a using Nat.strong_induction_on generalizing b with\n| ind a ih =>\n  by_cases ha : a = 0\n  · rw [ha, Nat.gcd_zero_left]\n    refine ⟨0, 1, ?_⟩\n    push_cast\n    ring\n  · obtain ⟨u, v, huv⟩ := ih (b % a) (Nat.mod_lt b (by omega)) a\n    rw [Nat.gcd_rec a b]\n    refine ⟨v - u * ((b / a : ℕ) : ℤ), u, ?_⟩\n    exact liftBezoutStep ((b / a : ℕ) : ℤ) ((b % a : ℕ) : ℤ) a b _ u v (divModCast a b) huv"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "base case only",
+   "steps": [
+    "induction a using Nat.strong_induction_on generalizing b with\n| ind a ih =>\n  by_cases ha : a = 0\n  · rw [ha, Nat.gcd_zero_left]\n    refine ⟨0, 1, ?_⟩\n    push_cast\n    ring\n  · obtain ⟨u, v, huv⟩ := ih (b % a) (Nat.mod_lt b (by omega)) a\n    rw [Nat.gcd_rec a b]\n    refine ⟨v - u * ((b / a : ℕ) : ℤ), u, ?_⟩"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong coefficients",
+   "steps": [
+    "induction a using Nat.strong_induction_on generalizing b with\n| ind a ih =>\n  by_cases ha : a = 0\n  · rw [ha, Nat.gcd_zero_left]\n    refine ⟨1, 0, ?_⟩\n    push_cast\n    ring\n  · obtain ⟨u, v, huv⟩ := ih (b % a) (Nat.mod_lt b (by omega)) a\n    rw [Nat.gcd_rec a b]\n    refine ⟨v - u * ((b / a : ℕ) : ℤ), u, ?_⟩\n    exact liftBezoutStep ((b / a : ℕ) : ℤ) ((b % a : ℕ) : ℤ) a b _ u v (divModCast a b) huv"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "Mathlib extended gcd",
+   "steps": [
+    "exact ⟨Nat.gcdA a b, Nat.gcdB a b, by rw [Nat.gcd_eq_gcd_ab]; ring⟩"
+   ],
+   "expect": "error",
+   "rejects": "Nat.gcd_eq_gcd_ab"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact bezout a b"
+   ],
+   "expect": "error",
+   "rejects": "bezout"
+  }
+ ]
+}

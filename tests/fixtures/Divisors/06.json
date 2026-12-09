@@ -1,0 +1,71 @@
+{
+  "world": "Divisors",
+  "level": 6,
+  "statement": "NTGame.boundDivisor",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "obtain ⟨t, ht⟩ := h",
+        "have ht1 : 1 ≤ t := by\n  by_cases h0 : t = 0\n  · rw [h0] at ht\n    omega\n  · omega",
+        "have hmul : a * 1 ≤ a * t := Nat.mul_le_mul_left a ht1",
+        "linarith"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "rcases h with ⟨k, hk⟩",
+        "have hk1 : 1 ≤ k := by\n  by_cases hz : k = 0\n  · rw [hz] at hk\n    omega\n  · omega",
+        "have h1 : a ≤ a * 1 := by omega",
+        "have h2 : a * 1 ≤ a * k := Nat.mul_le_mul_left a hk1",
+        "have h3 : a * k ≤ b := by omega",
+        "exact le_trans h1 (le_trans h2 h3)"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "obtain ⟨t, ht⟩ := h",
+        "exact le_trans (by omega : a ≤ a * 1) (le_trans (Nat.mul_le_mul_left a (by\n  by_cases h0 : t = 0\n  · rw [h0] at ht\n    omega\n  · omega)) (by omega : a * t ≤ b))"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "obtain ⟨t, ht⟩ := h"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (linarith without nonlinear bound)",
+      "steps": [
+        "obtain ⟨t, ht⟩ := h",
+        "linarith"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "qualified shortcut",
+      "steps": [
+        "exact Nat.le_of_dvd hb h"
+      ],
+      "expect": "error",
+      "rejects": "Nat.le_of_dvd"
+    },
+    {
+      "name": "nonlinear solver not unlocked",
+      "steps": [
+        "obtain ⟨t, ht⟩ := h",
+        "have ht1 : 1 ≤ t := by\n  by_cases h0 : t = 0\n  · rw [h0] at ht\n    omega\n  · omega",
+        "nlinarith"
+      ],
+      "expect": "error",
+      "rejects": "nlinarith"
+    }
+  ]
+}

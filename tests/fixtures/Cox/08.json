@@ -1,0 +1,59 @@
+{
+  "world": "Cox",
+  "level": 8,
+  "statement": "NTGame.primeFormThree",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "constructor",
+        "· intro hrep\n  obtain ⟨a, b, hab⟩ := hrep\n  unfold Q at hab\n  have hmod : (p : ℤ) % 3 = a ^ 2 % 3 := by omega\n  rw [int_sq_emod a 3] at hmod\n  rcases int_emod_three_cases a with ha | ha | ha\n  · rw [ha] at hmod\n    have h3p : 3 ∣ p := ⟨p / 3, by omega⟩\n    rcases prime_dvd_eq_one_or_self p 3 hp h3p with h1 | h3\n    · omega\n    · left\n      omega\n  · rw [ha] at hmod\n    right\n    omega\n  · rw [ha] at hmod\n    right\n    omega",
+        "· intro h\n  rcases h with hp3 | hmod\n  · refine ⟨0, 1, ?_⟩\n    unfold Q\n    rw [hp3]\n    norm_num\n  · have hp2 : p ≠ 2 := by omega\n    exact threeFromRoot p hp hp2 (cubeRootToMinusThree p hp hmod)"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "constructor",
+        "· intro ⟨u, v, huv⟩\n  unfold Q at huv\n  have m3 : (p : ℤ) % 3 = u ^ 2 % 3 := by omega\n  rw [int_sq_emod u 3] at m3\n  rcases int_emod_three_cases u with r0 | r1 | r2\n  · rw [r0] at m3\n    have d3 : 3 ∣ p := ⟨p / 3, by omega⟩\n    rcases prime_dvd_eq_one_or_self p 3 hp d3 with e1 | e3\n    · omega\n    · left; omega\n  · rw [r1] at m3; right; omega\n  · rw [r2] at m3; right; omega",
+        "· intro cond\n  rcases cond with e3 | mod1\n  · use 0, 1; unfold Q; rw [e3]; norm_num\n  · exact threeFromRoot p hp (by omega) (cubeRootToMinusThree p hp mod1)"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "constructor"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "constructor",
+        "· intro h; left; omega"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "simp refused by inventory (script does not prove the level)",
+      "steps": [
+        "constructor",
+        "· intro h; simp [Rep, Q] at *",
+        "· intro h; simp [Rep, Q]"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.primeFormThree p hp"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.primeFormThree"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "world": "Triples",
+  "level": 7,
+  "statement": "NTGame.composeNorms",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": ["unfold Q", "ring"]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": ["rw [Q, Q, Q]", "ring"]
+    },
+    {
+      "name": "term proof",
+      "steps": ["exact by unfold Q; ring"]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": ["unfold Q"],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": ["rfl"],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "solver on open task (simp)",
+      "steps": ["simp [Q]", "ring"],
+      "expect": "error",
+      "rejects": "simp"
+    },
+    {
+      "name": "self recursion",
+      "steps": ["exact NTGame.composeNorms d a b c e"],
+      "expect": "error",
+      "rejects": "NTGame.composeNorms"
+    }
+  ]
+}

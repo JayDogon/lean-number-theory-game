@@ -1,0 +1,63 @@
+{
+  "world": "Euclid",
+  "level": 2,
+  "statement": "NTGame.liftBezoutStep",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "rw [e, h]",
+        "ring"
+      ]
+    },
+    {
+      "name": "calc",
+      "steps": [
+        "calc g = u * r + v * a := e\n  _ = u * (b - q * a) + v * a := by rw [h]; ring\n  _ = (v - u * q) * a + u * b := by ring"
+      ]
+    },
+    {
+      "name": "subst then ring",
+      "steps": [
+        "rw [h]",
+        "rw [e]",
+        "ring"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "rw [e, h]"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong identity",
+      "steps": [
+        "rw [e]",
+        "ring"
+      ],
+      "expect": "incomplete"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "own statement",
+      "steps": [
+        "exact liftBezoutStep q r a b g u v h e"
+      ],
+      "expect": "error",
+      "rejects": "liftBezoutStep"
+    }
+  ],
+  "barriers": [
+    {
+      "name": "linear_combination",
+      "steps": [
+        "linear_combination e + u * h"
+      ]
+    }
+  ]
+}

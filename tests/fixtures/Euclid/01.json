@@ -1,0 +1,60 @@
+{
+ "world": "Euclid",
+ "level": 1,
+ "statement": "NTGame.gcdTest",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "constructor",
+    "· intro h\n  constructor\n  · exact chainDivisor d (Nat.gcd a b) a h (Nat.gcd_dvd_left a b)\n  · exact chainDivisor d (Nat.gcd a b) b h (Nat.gcd_dvd_right a b)",
+    "· intro h\n  obtain ⟨h1, h2⟩ := h\n  exact Nat.dvd_gcd h1 h2"
+   ]
+  },
+  {
+   "name": "term constructors",
+   "steps": [
+    "constructor",
+    "· intro h\n  exact ⟨chainDivisor d (Nat.gcd a b) a h (Nat.gcd_dvd_left a b), chainDivisor d (Nat.gcd a b) b h (Nat.gcd_dvd_right a b)⟩",
+    "· intro h\n  exact Nat.dvd_gcd h.1 h.2"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "half done",
+   "steps": [
+    "constructor",
+    "· intro h\n  constructor\n  · exact chainDivisor d (Nat.gcd a b) a h (Nat.gcd_dvd_left a b)\n  · exact chainDivisor d (Nat.gcd a b) b h (Nat.gcd_dvd_right a b)"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong side",
+   "steps": [
+    "constructor",
+    "· intro h\n  constructor\n  · exact chainDivisor d (Nat.gcd a b) a h (Nat.gcd_dvd_right a b)\n  · exact chainDivisor d (Nat.gcd a b) b h (Nat.gcd_dvd_left a b)",
+    "· intro h\n  exact Nat.dvd_gcd h.1 h.2"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "library iff",
+   "steps": [
+    "exact Nat.dvd_gcd_iff"
+   ],
+   "expect": "error",
+   "rejects": "Nat.dvd_gcd_iff"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact gcdTest d a b"
+   ],
+   "expect": "error",
+   "rejects": "gcdTest"
+  }
+ ]
+}

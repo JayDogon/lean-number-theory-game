@@ -1,0 +1,75 @@
+{
+  "world": "Lattice",
+  "level": 3,
+  "statement": "NTGame.shortVector",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "obtain ⟨U, V, hne, hkey⟩ := boxCollision p r",
+        "refine ⟨(U.1.val : ℤ) - (V.1.val : ℤ), (U.2.val : ℤ) - (V.2.val : ℤ), ?_, ?_, ?_, ?_⟩",
+        "· by_cases h1 : (U.1.val : ℤ) - (V.1.val : ℤ) = 0\n  · right\n    intro h2\n    apply hne\n    exact prod_eq_of_components (fin_eq_of_intCast_sub_eq_zero h1) (fin_eq_of_intCast_sub_eq_zero h2)\n  · left\n    exact h1",
+        "· exact fin_diff_abs_le U.1 V.1",
+        "· exact fin_diff_abs_le U.2 V.2",
+        "· unfold key at hkey\n  rw [zmod_cast_sub_eq, zmod_cast_sub_eq]\n  calc (((U.1.val : ℕ) : ZMod p) - ((V.1.val : ℕ) : ZMod p))\n      = (((U.1.val : ℕ) : ZMod p) - r * ((U.2.val : ℕ) : ZMod p)) - ((V.1.val : ℕ) : ZMod p) + r * ((U.2.val : ℕ) : ZMod p) := by ring\n    _ = (((V.1.val : ℕ) : ZMod p) - r * ((V.2.val : ℕ) : ZMod p)) - ((V.1.val : ℕ) : ZMod p) + r * ((U.2.val : ℕ) : ZMod p) := by rw [hkey]\n    _ = r * (((U.2.val : ℕ) : ZMod p) - ((V.2.val : ℕ) : ZMod p)) := by ring"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "obtain ⟨P, Qpt, hdiff, heq⟩ := boxCollision p r",
+        "let a : ℤ := (P.1.val : ℤ) - (Qpt.1.val : ℤ)",
+        "let b : ℤ := (P.2.val : ℤ) - (Qpt.2.val : ℤ)",
+        "refine ⟨a, b, ?_, fin_diff_abs_le P.1 Qpt.1, fin_diff_abs_le P.2 Qpt.2, ?_⟩",
+        "· by_cases ha : a = 0\n  · right\n    intro hb\n    exact hdiff (prod_eq_of_components (fin_eq_of_intCast_sub_eq_zero ha) (fin_eq_of_intCast_sub_eq_zero hb))\n  · left\n    exact ha",
+        "· unfold key at heq\n  change (((P.1.val : ℤ) - (Qpt.1.val : ℤ) : ℤ) : ZMod p) = r * (((P.2.val : ℤ) - (Qpt.2.val : ℤ) : ℤ) : ZMod p)\n  rw [zmod_cast_sub_eq, zmod_cast_sub_eq]\n  calc (((P.1.val : ℕ) : ZMod p) - ((Qpt.1.val : ℕ) : ZMod p))\n      = (((P.1.val : ℕ) : ZMod p) - r * ((P.2.val : ℕ) : ZMod p)) - ((Qpt.1.val : ℕ) : ZMod p) + r * ((P.2.val : ℕ) : ZMod p) := by ring\n    _ = (((Qpt.1.val : ℕ) : ZMod p) - r * ((Qpt.2.val : ℕ) : ZMod p)) - ((Qpt.1.val : ℕ) : ZMod p) + r * ((P.2.val : ℕ) : ZMod p) := by rw [heq]\n    _ = r * (((P.2.val : ℕ) : ZMod p) - ((Qpt.2.val : ℕ) : ZMod p)) := by ring"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "obtain ⟨U, V, hne, hkey⟩ := boxCollision p r",
+        "exact ⟨(U.1.val : ℤ) - (V.1.val : ℤ), (U.2.val : ℤ) - (V.2.val : ℤ), by\n  by_cases h1 : (U.1.val : ℤ) - (V.1.val : ℤ) = 0\n  · exact Or.inr (fun h2 => hne (prod_eq_of_components (fin_eq_of_intCast_sub_eq_zero h1) (fin_eq_of_intCast_sub_eq_zero h2)))\n  · exact Or.inl h1, fin_diff_abs_le U.1 V.1, fin_diff_abs_le U.2 V.2, by\n  unfold key at hkey\n  rw [zmod_cast_sub_eq, zmod_cast_sub_eq]\n  calc (((U.1.val : ℕ) : ZMod p) - ((V.1.val : ℕ) : ZMod p))\n      = (((U.1.val : ℕ) : ZMod p) - r * ((U.2.val : ℕ) : ZMod p)) - ((V.1.val : ℕ) : ZMod p) + r * ((U.2.val : ℕ) : ZMod p) := by ring\n    _ = (((V.1.val : ℕ) : ZMod p) - r * ((V.2.val : ℕ) : ZMod p)) - ((V.1.val : ℕ) : ZMod p) + r * ((U.2.val : ℕ) : ZMod p) := by rw [hkey]\n    _ = r * (((U.2.val : ℕ) : ZMod p) - ((V.2.val : ℕ) : ZMod p)) := by ring⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "obtain ⟨U, V, hne, hkey⟩ := boxCollision p r",
+        "refine ⟨(U.1.val : ℤ) - (V.1.val : ℤ), (U.2.val : ℤ) - (V.2.val : ℤ), ?_, ?_, ?_, ?_⟩"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (trivial zero vector)",
+      "steps": [
+        "refine ⟨0, 0, ?_, ?_, ?_, ?_⟩",
+        "· left\n  omega"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "raw Prod.ext not unlocked",
+      "steps": [
+        "obtain ⟨U, V, hne, hkey⟩ := boxCollision p r",
+        "refine ⟨(U.1.val : ℤ) - (V.1.val : ℤ), (U.2.val : ℤ) - (V.2.val : ℤ), ?_, fin_diff_abs_le U.1 V.1, fin_diff_abs_le U.2 V.2, ?_⟩",
+        "· by_cases h1 : (U.1.val : ℤ) - (V.1.val : ℤ) = 0\n  · right\n    intro h2\n    exact hne (Prod.ext (fin_eq_of_intCast_sub_eq_zero h1) (fin_eq_of_intCast_sub_eq_zero h2))\n  · left\n    exact h1",
+        "· unfold key at hkey\n  rw [zmod_cast_sub_eq, zmod_cast_sub_eq]\n  calc (((U.1.val : ℕ) : ZMod p) - ((V.1.val : ℕ) : ZMod p))\n      = (((U.1.val : ℕ) : ZMod p) - r * ((U.2.val : ℕ) : ZMod p)) - ((V.1.val : ℕ) : ZMod p) + r * ((U.2.val : ℕ) : ZMod p) := by ring\n    _ = (((V.1.val : ℕ) : ZMod p) - r * ((V.2.val : ℕ) : ZMod p)) - ((V.1.val : ℕ) : ZMod p) + r * ((U.2.val : ℕ) : ZMod p) := by rw [hkey]\n    _ = r * (((U.2.val : ℕ) : ZMod p) - ((V.2.val : ℕ) : ZMod p)) := by ring"
+      ],
+      "expect": "error",
+      "rejects": "Prod.ext"
+    },
+    {
+      "name": "own statement rejected",
+      "steps": [
+        "exact shortVector p r"
+      ],
+      "expect": "error",
+      "rejects": "shortVector"
+    }
+  ]
+}

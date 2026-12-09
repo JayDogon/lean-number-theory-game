@@ -1,0 +1,55 @@
+{
+  "world": "Progressions",
+  "level": 1,
+  "statement": "NTGame.minusProduct",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "rw [Nat.mul_mod] at h",
+        "rcases hq with rfl | rfl",
+        "· rcases mod_four_cases a with ha | ha | ha | ha\n  · rw [ha] at h; omega\n  · rw [ha] at h; right; omega\n  · rw [ha] at h; omega\n  · left; exact ha",
+        "· rcases mod_six_cases a with ha | ha | ha | ha | ha | ha\n  · rw [ha] at h; omega\n  · rw [ha] at h; right; omega\n  · rw [ha] at h; omega\n  · rw [ha] at h; omega\n  · rw [ha] at h; omega\n  · left; exact ha"
+      ]
+    },
+    {
+      "name": "renamed variables / split second factor b",
+      "steps": [
+        "rw [Nat.mul_mod] at h",
+        "rcases hq with rfl | rfl",
+        "· rcases mod_four_cases b with hb | hb | hb | hb\n  · rw [hb] at h; omega\n  · rw [hb] at h; left; omega\n  · rw [hb] at h; omega\n  · right; exact hb",
+        "· rcases mod_six_cases b with hb | hb | hb | hb | hb | hb\n  · rw [hb] at h; omega\n  · rw [hb] at h; left; omega\n  · rw [hb] at h; omega\n  · rw [hb] at h; omega\n  · rw [hb] at h; omega\n  · right; exact hb"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "rw [Nat.mul_mod] at h",
+        "rcases hq with rfl | rfl"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (omega alone on nonlinear product)",
+      "steps": [
+        "omega"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "blocked interval_cases tactic",
+      "steps": [
+        "rw [Nat.mul_mod] at h",
+        "rcases hq with rfl | rfl",
+        "· have ha : a % 4 < 4 := Nat.mod_lt a (by omega)\n  interval_cases (a % 4) <;> omega",
+        "· have ha : a % 6 < 6 := Nat.mod_lt a (by omega)\n  interval_cases (a % 6) <;> omega"
+      ],
+      "expect": "error",
+      "rejects": "interval_cases"
+    }
+  ]
+}

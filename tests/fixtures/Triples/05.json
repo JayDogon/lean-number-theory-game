@@ -1,0 +1,80 @@
+{
+  "world": "Triples",
+  "level": 5,
+  "statement": "NTGame.readParameters",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hopp := oppositeLegs x y z h",
+        "obtain ⟨_, hz2⟩ := hopp",
+        "obtain ⟨A, B, c, hB, hBA, hzAB, hxAB, hyc, hAB, hABcop⟩ := splitHalves x y z hx hy h ho",
+        "have hA : 0 < A := by omega",
+        "obtain ⟨m, k, hm, hk⟩ := splitSquare A B c hA hB hABcop hAB",
+        "have hkpos : 0 < k := pos_of_sq_pos k (by rw [← hk]; exact hB)",
+        "have hkm : k < m := lt_of_sq_lt_sq k m (by rw [← hk, ← hm]; exact hBA)",
+        "have hcmk : c = m * k := eq_of_sq_eq_sq c (m * k) (by rw [← hAB, hm, hk]; ring)",
+        "have hmkcop : m.Coprime k := by\n  by_cases hg : Nat.gcd m k = 1\n  · exact hg\n  · exfalso\n    have hpos : 0 < Nat.gcd m k := gcd_pos_of_pos_right m k hkpos\n    have hgt : 1 < Nat.gcd m k := by omega\n    obtain ⟨p, hp, hpg⟩ := primeFactor (Nat.gcd m k) hgt\n    obtain ⟨hpm, hpk⟩ := (gcdTest p m k).mp hpg\n    have hpA : p ∣ A := chainDivisor p m A hpm ⟨m, by rw [hm]; ring⟩\n    have hpB : p ∣ B := chainDivisor p k B hpk ⟨k, by rw [hk]; ring⟩\n    have hp1 : p ∣ 1 := by\n      have hpAB : p ∣ Nat.gcd A B := (gcdTest p A B).mpr ⟨hpA, hpB⟩\n      rw [hABcop] at hpAB\n      exact hpAB\n    have hp_eq : p = 1 := (natUnit p).mp hp1\n    have hp2 : 2 ≤ p := prime_two_le p hp\n    omega",
+        "have hpar : m % 2 ≠ k % 2 := by\n  have hm2 : m ^ 2 % 2 = m % 2 := nat_sq_mod_two m\n  have hk2 : k ^ 2 % 2 = k % 2 := nat_sq_mod_two k\n  have hzm : z % 2 = (m ^ 2 % 2 + k ^ 2 % 2) % 2 := by\n    rw [hzAB, hm, hk, nat_add_mod]\n  omega",
+        "refine ⟨m, k, ⟨hkpos, hkm, hmkcop, hpar⟩, ?_, ?_, ?_⟩",
+        "· rw [hzAB, hm, hk]",
+        "· rw [hxAB, hm, hk]",
+        "· rw [hyc, hcmk]; ring"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "obtain ⟨_, z_odd⟩ := oppositeLegs x y z h",
+        "obtain ⟨u, v, w, v_pos, v_lt_u, z_eq, x_eq, y_eq, prod_eq, uv_cop⟩ := splitHalves x y z hx hy h ho",
+        "have u_pos : 0 < u := by omega",
+        "obtain ⟨a, b, ha, hb⟩ := splitSquare u v w u_pos v_pos uv_cop prod_eq",
+        "have b_pos : 0 < b := pos_of_sq_pos b (by rw [← hb]; exact v_pos)",
+        "have b_lt_a : b < a := lt_of_sq_lt_sq b a (by rw [← hb, ← ha]; exact v_lt_u)",
+        "have w_eq : w = a * b := eq_of_sq_eq_sq w (a * b) (by rw [← prod_eq, ha, hb]; ring)",
+        "have ab_cop : a.Coprime b := by\n  by_cases g1 : Nat.gcd a b = 1\n  · exact g1\n  · exfalso\n    have gpos := gcd_pos_of_pos_right a b b_pos\n    have ggt : 1 < Nat.gcd a b := by omega\n    obtain ⟨q, hq, hqg⟩ := primeFactor (Nat.gcd a b) ggt\n    obtain ⟨qa, qb⟩ := (gcdTest q a b).mp hqg\n    have qu := chainDivisor q a u qa ⟨a, by rw [ha]; ring⟩\n    have qv := chainDivisor q b v qb ⟨b, by rw [hb]; ring⟩\n    have q1 : q ∣ 1 := by\n      have quv := (gcdTest q u v).mpr ⟨qu, qv⟩\n      rw [uv_cop] at quv\n      exact quv\n    have qe := (natUnit q).mp q1\n    have q2 := prime_two_le q hq\n    omega",
+        "have ab_par : a % 2 ≠ b % 2 := by\n  have sa := nat_sq_mod_two a\n  have sb := nat_sq_mod_two b\n  have sz : z % 2 = (a ^ 2 % 2 + b ^ 2 % 2) % 2 := by rw [z_eq, ha, hb, nat_add_mod]\n  omega",
+        "exact ⟨a, b, ⟨b_pos, b_lt_a, ab_cop, ab_par⟩, by rw [z_eq, ha, hb], by rw [x_eq, ha, hb], by rw [y_eq, w_eq]; ring⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "obtain ⟨A, B, c, hB, hBA, hzAB, hxAB, hyc, hAB, hABcop⟩ := splitHalves x y z hx hy h ho"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": ["exact ⟨z, x, by omega, by omega, by omega, by omega⟩"],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "unreleased Mathlib shortcut (Nat.dvd_one)",
+      "steps": [
+        "obtain ⟨_, hz2⟩ := oppositeLegs x y z h",
+        "obtain ⟨A, B, c, hB, hBA, hzAB, hxAB, hyc, hAB, hABcop⟩ := splitHalves x y z hx hy h ho",
+        "have hA : 0 < A := by omega",
+        "obtain ⟨m, k, hm, hk⟩ := splitSquare A B c hA hB hABcop hAB",
+        "have hkpos : 0 < k := pos_of_sq_pos k (by rw [← hk]; exact hB)",
+        "have hkm : k < m := lt_of_sq_lt_sq k m (by rw [← hk, ← hm]; exact hBA)",
+        "have hcmk : c = m * k := eq_of_sq_eq_sq c (m * k) (by rw [← hAB, hm, hk]; ring)",
+        "have hmkcop : m.Coprime k := by\n  by_cases hg : Nat.gcd m k = 1\n  · exact hg\n  · exfalso\n    have hpos := gcd_pos_of_pos_right m k hkpos\n    have hgt : 1 < Nat.gcd m k := by omega\n    obtain ⟨p, hp, hpg⟩ := primeFactor (Nat.gcd m k) hgt\n    obtain ⟨hpm, hpk⟩ := (gcdTest p m k).mp hpg\n    have hpA := chainDivisor p m A hpm ⟨m, by rw [hm]; ring⟩\n    have hpB := chainDivisor p k B hpk ⟨k, by rw [hk]; ring⟩\n    have hp1 : p ∣ 1 := by\n      have hpAB := (gcdTest p A B).mpr ⟨hpA, hpB⟩\n      rw [hABcop] at hpAB\n      exact hpAB\n    have hp_eq : p = 1 := (Nat.dvd_one).mp hp1\n    have hp2 := prime_two_le p hp\n    omega",
+        "have hpar : m % 2 ≠ k % 2 := by\n  have hm2 := nat_sq_mod_two m\n  have hk2 := nat_sq_mod_two k\n  have hzm : z % 2 = (m ^ 2 % 2 + k ^ 2 % 2) % 2 := by rw [hzAB, hm, hk, nat_add_mod]\n  omega",
+        "exact ⟨m, k, ⟨hkpos, hkm, hmkcop, hpar⟩, by rw [hzAB, hm, hk], by rw [hxAB, hm, hk], by rw [hyc, hcmk]; ring⟩"
+      ],
+      "expect": "error",
+      "rejects": "Nat.dvd_one"
+    },
+    {
+      "name": "self recursion",
+      "steps": ["exact NTGame.readParameters x y z hx hy h ho"],
+      "expect": "error",
+      "rejects": "NTGame.readParameters"
+    }
+  ]
+}

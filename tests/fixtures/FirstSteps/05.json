@@ -1,0 +1,93 @@
+{
+ "world": "FirstSteps",
+ "level": 5,
+ "statement": "NTGame.changeLabel",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "rw [h]",
+    "exact k"
+   ]
+  },
+  {
+   "name": "both rewrites",
+   "steps": [
+    "rw [h, k]"
+   ]
+  },
+  {
+   "name": "backwards",
+   "steps": [
+    "rw [← k]",
+    "exact h"
+   ]
+  },
+  {
+   "name": "compose proofs (dot notation trans)",
+   "steps": [
+    "exact h.trans k"
+   ]
+  },
+  {
+   "name": "compose proofs (Eq.trans by name)",
+   "steps": [
+    "exact Eq.trans h k"
+   ]
+  },
+  {
+   "name": "reverse rewrite (dot notation symm)",
+   "steps": [
+    "rw [k.symm]",
+    "exact h"
+   ]
+  },
+  {
+   "name": "reverse rewrite (Eq.symm by name)",
+   "steps": [
+    "rw [Eq.symm k]",
+    "exact h"
+   ]
+  },
+  {
+   "name": "term proof with explicit symmetry",
+   "steps": [
+    "exact Eq.symm (k.symm.trans h.symm)"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "unfinished",
+   "steps": [
+    "rw [h]"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "rfl too early",
+   "steps": [
+    "rfl"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "simp with hypotheses",
+   "steps": [
+    "simp [h, k]"
+   ],
+   "expect": "error",
+   "rejects": "simp"
+  },
+  {
+   "name": "omega",
+   "steps": [
+    "omega"
+   ],
+   "expect": "error",
+   "rejects": "omega"
+  }
+ ]
+}

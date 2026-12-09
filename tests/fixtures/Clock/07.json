@@ -1,0 +1,73 @@
+{
+  "world": "Clock",
+  "level": 7,
+  "statement": "NTGame.subperiod",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hp : p.Prime := Fact.out",
+        "have hp2 : 2 ≤ p := hp.two_le",
+        "obtain ⟨g, hg⟩ := exists_primitive_root p",
+        "obtain ⟨t, ht⟩ := hd",
+        "have htpos : 0 < t := by\n  by_contra h0\n  have ht0 : t = 0 := by omega\n  rw [ht0] at ht\n  omega",
+        "refine ⟨g ^ t, ?_⟩",
+        "have hpow : (g ^ t) ^ e = 1 := by\n  calc (g ^ t) ^ e = g ^ (t * e) := by rw [← pow_mul]\n    _ = g ^ (e * t) := by rw [Nat.mul_comm]\n    _ = g ^ (p - 1) := by rw [← ht]\n    _ = g ^ orderOf g := by rw [← hg]\n    _ = 1 := pow_orderOf_eq_one_units p g",
+        "have hle1 : orderOf (g ^ t) ∣ e := orderDivides p (g ^ t) e hpow",
+        "have hpowg : g ^ (t * orderOf (g ^ t)) = 1 := by\n  calc g ^ (t * orderOf (g ^ t)) = (g ^ t) ^ orderOf (g ^ t) := pow_mul g t (orderOf (g ^ t))\n    _ = 1 := pow_orderOf_eq_one_units p (g ^ t)",
+        "have hgdvd : orderOf g ∣ t * orderOf (g ^ t) := orderDivides p g (t * orderOf (g ^ t)) hpowg",
+        "rw [hg, ht] at hgdvd",
+        "have hle2 : e ∣ orderOf (g ^ t) := by\n  obtain ⟨m, hm⟩ := hgdvd\n  have hmul : t * orderOf (g ^ t) = t * (e * m) := by\n    calc t * orderOf (g ^ t) = e * t * m := hm\n      _ = t * (e * m) := by ring\n  exact ⟨m, Nat.mul_left_cancel htpos hmul⟩",
+        "exact Nat.dvd_antisymm hle1 hle2"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "have hpr : p.Prime := Fact.out",
+        "have h2 : 2 ≤ p := hpr.two_le",
+        "obtain ⟨gen, hgen⟩ := exists_primitive_root p",
+        "obtain ⟨q, hq⟩ := hd",
+        "have hqpos : 0 < q := by\n  by_contra hz\n  have hq0 : q = 0 := by omega\n  rw [hq0] at hq\n  omega",
+        "use gen ^ q",
+        "have h1 : (gen ^ q) ^ e = 1 := by\n  rw [← pow_mul, Nat.mul_comm, ← hq, ← hgen]\n  exact pow_orderOf_eq_one_units p gen",
+        "have hd1 : orderOf (gen ^ q) ∣ e := orderDivides p (gen ^ q) e h1",
+        "have h2g : gen ^ (q * orderOf (gen ^ q)) = 1 := by\n  rw [pow_mul]\n  exact pow_orderOf_eq_one_units p (gen ^ q)",
+        "have hd2raw : orderOf gen ∣ q * orderOf (gen ^ q) := orderDivides p gen (q * orderOf (gen ^ q)) h2g",
+        "rw [hgen, hq] at hd2raw",
+        "have hd2 : e ∣ orderOf (gen ^ q) := by\n  obtain ⟨c, hc⟩ := hd2raw\n  have heq : q * orderOf (gen ^ q) = q * (e * c) := by\n    calc q * orderOf (gen ^ q) = e * q * c := hc\n      _ = q * (e * c) := by ring\n  exact ⟨c, Nat.mul_left_cancel hqpos heq⟩",
+        "exact Nat.dvd_antisymm hd1 hd2"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "obtain ⟨g, hg⟩ := exists_primitive_root p",
+        "obtain ⟨t, ht⟩ := hd",
+        "refine ⟨g ^ t, ?_⟩"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "use 1",
+        "rfl"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "orderOf_pow refused by inventory (script does not prove the level)",
+      "steps": [
+        "obtain ⟨g, hg⟩ := exists_primitive_root p",
+        "obtain ⟨t, ht⟩ := hd",
+        "refine ⟨g ^ t, ?_⟩",
+        "rw [orderOf_pow]"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": []
+}

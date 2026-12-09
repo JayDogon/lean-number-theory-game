@@ -1,0 +1,69 @@
+{
+ "world": "Euclid",
+ "level": 7,
+ "statement": "NTGame.euclidProduct",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "by_cases hpa : p ∣ a",
+    "· left\n  exact hpa",
+    "· right\n  exact cancelCoprime p a b (primeOrCoprime p a hp hpa) h"
+   ]
+  },
+  {
+   "name": "terms",
+   "steps": [
+    "by_cases hpa : p ∣ a",
+    "· exact Or.inl hpa",
+    "· exact Or.inr (cancelCoprime p a b (primeOrCoprime p a hp hpa) h)"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "one branch",
+   "steps": [
+    "by_cases hpa : p ∣ a",
+    "· left\n  exact hpa"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong side",
+   "steps": [
+    "by_cases hpa : p ∣ a",
+    "· right\n  exact hpa",
+    "· left\n  exact cancelCoprime p a b (primeOrCoprime p a hp hpa) h"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "Nat.Prime.dvd_mul qualified",
+   "steps": [
+    "exact (Nat.Prime.dvd_mul hp).mp h"
+   ],
+   "expect": "error",
+   "rejects": "Nat.Prime.dvd_mul"
+  },
+  {
+   "name": "hp.dvd_mul dot notation",
+   "steps": [
+    "exact hp.dvd_mul.mp h"
+   ],
+   "expect": "error",
+   "rejects": "Nat.Prime.dvd_mul",
+   "engine": "adapter"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact euclidProduct p a b hp h"
+   ],
+   "expect": "error",
+   "rejects": "euclidProduct"
+  }
+ ]
+}

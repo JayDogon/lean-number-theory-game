@@ -1,0 +1,112 @@
+diff --git a/server/lean/GameServer/Runner.lean b/server/lean/GameServer/Runner.lean
+index e29be96..e2be749 100644
+--- a/server/lean/GameServer/Runner.lean
++++ b/server/lean/GameServer/Runner.lean
+@@ -92,6 +92,93 @@ where addMessageByDifficulty (s : MessageData) :=
+     logAt stx s (if difficulty > 1 then .error else .warning)
+   else pure ()
+ 
++/-- Theorems that field notation reaches for structurally (`h.symm`, `h.mp`, `h.le`, `h.ne'`, …):
++Lean glue, not mathematical content, so they are never gated. (`And.left`, `Iff.mp`, … are
++projections of `Prop` structures, hence theorems.) -/
++def STRUCTURAL_THEOREMS : List Name := [
++  `Eq.symm, `Eq.trans, `Eq.mp, `Eq.mpr, `Eq.subst, `Eq.refl, `rfl, `congrArg, `congrFun, `congr,
++  `Iff.symm, `Iff.trans, `Iff.rfl, `Iff.refl, `Or.elim, `Or.symm, `Or.resolve_left, `Or.resolve_right,
++  `And.symm, `And.left, `And.right, `And.elim, `And.imp, `Iff.mp, `Iff.mpr, `Iff.not, `Exists.elim,
++  `Exists.imp, `Or.imp, `Ne.symm, `Ne.elim, `Not.elim, `trivial, `ne_eq, `absurd, `False.elim, `id,
++  `LT.lt.le, `LT.lt.ne, `LT.lt.ne', `LT.lt.trans, `LT.lt.trans_le, `LT.lt.asymm, `LT.lt.not_le,
++  `LE.le.trans, `LE.le.trans_lt, `LE.le.antisymm, `LE.le.lt_of_ne, `LE.le.lt_of_ne', `LE.le.lt_or_eq,
++  `LE.le.eq_or_lt, `LE.le.not_lt, `GT.gt.lt, `GE.ge.le]
++
++/-- Constants that identifiers written by the player resolve to *as written*; the syntactic
++pass above reports those, so the adapter must not repeat them. -/
++partial def directConstants (stx : Syntax) (acc : NameSet) : CommandElabM NameSet := do
++  match stx with
++  | .ident _ _ val _ =>
++    let ns ← try resolveGlobalConst (mkIdent val) catch _ => pure []
++    return ns.foldl (fun s n => s.insert n) acc
++  | .node _ _ args => args.foldlM (fun s a => directConstants a s) acc
++  | _ => return acc
++
++/-- Strict-check adapter (game-local patch). After elaboration, every theorem that one of the
++player's own identifiers, field accesses, `@`-terms or applications *elaborated to* must be
++unlocked in this level. The syntactic pass only sees names that resolve as written; it misses
++dot notation on hypotheses (`hp.dvd_mul`) and projections of theorems (`Nat.dvd_one.mp`).
++Only syntax the player wrote (original source info between `startPos` and `endPos`) is
++inspected. Proof terms produced by tactics are never gated: nested `by` blocks, auto-params
++and `?_` holes are synthetic-opaque metavariables of the recorded term, and the constants of
++their assignments are excluded. Names the player wrote directly are left to the syntactic
++pass (no duplicate messages). -/
++def findForbiddenElaborated (levelId : LevelId) (inventory : List String) (difficulty : Nat)
++    (trees : PersistentArray Elab.InfoTree) (direct : NameSet) (startPos endPos : String.Pos.Raw) :
++    CommandElabM Unit := do
++  if difficulty == 0 then return ()
++  let levelInfo ← loadLevelData "." levelId.world levelId.level
++  let env ← getEnv
++  let theoremsAndDefs := levelInfo.theorems ++ levelInfo.definitions
++  let mut seen : NameSet := {}
++  for tree in trees do
++    let nodes : Array (Elab.ContextInfo × Elab.TermInfo) := tree.foldInfo (init := #[]) fun ctx info acc =>
++      match info with
++      | .ofTermInfo ti =>
++        let k := ti.stx.getKind
++        if (k == identKind || k == ``Lean.Parser.Term.proj || k == ``Lean.Parser.Term.explicit
++            || k == ``Lean.Parser.Term.app) && (ti.stx.getHeadInfo matches .original ..) then
++          acc.push (ctx, ti)
++        else acc
++      | _ => acc
++    for (ctx, ti) in nodes do
++      let some pos := ti.stx.getPos? | continue
++      if pos < startPos || endPos < pos then continue
++      let cs ← liftM (m := IO) <| ctx.runMetaM ti.lctx do
++        -- Instantiate only *natural* metavariables (unification holes). Synthetic ones are
++        -- instances found by typeclass search, synthetic-opaque ones are nested `by` blocks,
++        -- auto-params, `?_` holes and postponed problems: none of them was written by the
++        -- player, so their assignments are never inspected.
++        let e ← Meta.transform ti.expr (pre := fun e => do
++          match e with
++          | .mvar m =>
++            let kind ← try m.getKind catch _ => pure .syntheticOpaque
++            match kind with
++            | .natural =>
++              match (← getExprMVarAssignment? m) with
++              | some v => return .visit v
++              | none => return .done e
++            | _ => return .done (mkConst `GameServer.skippedMVar)
++          | _ => return .continue)
++        return e.getUsedConstants.filter fun n =>
++          n != `GameServer.skippedMVar && !n.hasMacroScopes && !n.isInternal
++      for n in cs do
++        if seen.contains n || direct.contains n || STRUCTURAL_THEOREMS.contains n then continue
++        let some (.thmInfo ..) := env.find? n | continue
++        seen := seen.insert n
++        if some n = levelInfo.statementName then
++          logErrorAt ti.stx m!"Structural recursion: you can't use '{n}' to proof itself!"
++        let msg : Option MessageData :=
++          match theoremsAndDefs.find? (·.name == n) with
++          | none => some s!"The theorem/definition '{n}' is not available in this game!"
++          | some thm =>
++            if thm.disabled then some s!"The theorem/definition '{n}' is disabled in this level!"
++            else if thm.locked && (inventory.find? (· == n.toString)).isNone then
++              some s!"You have not unlocked the theorem/definition '{n}' yet!"
++            else none
++        if let some m := msg then
++          logAt ti.stx m (if difficulty > 1 then .error else .warning)
++
+ -- TODO(Alex): Use config parser?
+ -- TODO(Alex): Ensure Runner is the last command in the file
+ /-- Run a game level -/
+@@ -158,4 +245,12 @@ elab "Runner" gameId:str worldId:str levelId:num
+     | true => `(command| theorem the_theorem $(goal) := by {let_intros; $(⟨level.preamble⟩); $(⟨tacticStx⟩)} )
+     | false => `(command| def the_theorem $(optDeclSig) := by {let_intros; $(⟨level.preamble⟩); $(⟨tacticStx⟩)} )
+ 
+-    elabCommand thmStatement
++    -- Game-local patch: elaborate synchronously so the info trees are complete, then run the
++    -- strict-check adapter over what the player's identifiers elaborated to.
++    let treesBefore := (← get).infoState.trees.size
++    withScope (fun sc => { sc with opts := sc.opts.setBool `Elab.async false }) do
++      elabCommand thmStatement
++    let trees := (← get).infoState.trees
++    let newTrees := (List.range (trees.size - treesBefore)).foldl (init := (#[] : Array Elab.InfoTree)) fun acc i => acc.push trees[treesBefore + i]!
++    let direct ← directConstants tacticStx.raw {}
++    findForbiddenElaborated levelId inventory difficulty newTrees.toPArray' direct startPos endPos

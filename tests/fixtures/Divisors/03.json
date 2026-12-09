@@ -1,0 +1,66 @@
+{
+  "world": "Divisors",
+  "level": 3,
+  "statement": "NTGame.twoSubtractions",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "constructor",
+        "· intro h\n  omega",
+        "· ring"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "constructor",
+        "· intro hle\n  omega",
+        "· omega"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact ⟨fun h => by omega, by ring⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "constructor"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "constructor",
+        "· rfl"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "qualified shortcut",
+      "steps": [
+        "exact ⟨Nat.sub_eq_zero_of_le, by ring⟩"
+      ],
+      "expect": "error",
+      "rejects": "Nat.sub_eq_zero_of_le"
+    },
+    {
+      "name": "solver on open task",
+      "steps": [
+        "constructor",
+        "· intro h\n  omega",
+        "· simp"
+      ],
+      "expect": "error",
+      "rejects": "simp"
+    }
+  ]
+}

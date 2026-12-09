@@ -1,0 +1,61 @@
+{
+ "world": "FirstSteps",
+ "level": 4,
+ "statement": "NTGame.workBackward",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "apply f",
+    "exact h"
+   ]
+  },
+  {
+   "name": "forward",
+   "steps": [
+    "exact f h"
+   ]
+  },
+  {
+   "name": "renamed via intro-free apply",
+   "steps": [
+    "apply f",
+    "exact h"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "unfinished",
+   "steps": [
+    "apply f"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong direction",
+   "steps": [
+    "exact h"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "solve_by_elim",
+   "steps": [
+    "solve_by_elim"
+   ],
+   "expect": "error",
+   "rejects": "solve_by_elim"
+  }
+ ],
+ "barriers": [
+  {
+   "name": "aesop is not imported in this world",
+   "steps": [
+    "aesop"
+   ]
+  }
+ ]
+}

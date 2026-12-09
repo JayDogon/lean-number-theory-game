@@ -1,0 +1,74 @@
+{
+  "world": "Cox",
+  "level": 1,
+  "statement": "NTGame.countNegTwo",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hp : p.Prime := fact_prime p",
+        "have hodd : p % 2 = 1 := prime_odd_of_ne_two p hp hp2",
+        "unfold Count",
+        "apply card_filter_Ico_iff (p / 2) ((p / 2) / 2) (by omega)",
+        "intro j hj1 hj2",
+        "have hmul : ((-2 : ℤ) : ZMod p) * (j : ZMod p) = -((2 * j : ℕ) : ZMod p) := by\n  push_cast\n  ring",
+        "have hval : (((-2 : ℤ) : ZMod p) * (j : ZMod p)).val = p - 2 * j := by\n  rw [hmul, val_neg_natCast p (2 * j) (by omega) (by omega)]",
+        "rw [hval]",
+        "omega"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "have pr : p.Prime := fact_prime p",
+        "have odd_p : p % 2 = 1 := prime_odd_of_ne_two p pr hp2",
+        "unfold Count",
+        "refine card_filter_Ico_iff (p / 2) ((p / 2) / 2) (by omega) _ ?_",
+        "intro k hk1 hk2",
+        "have eq1 : ((-2 : ℤ) : ZMod p) * (k : ZMod p) = -((2 * k : ℕ) : ZMod p) := by\n  push_cast; ring",
+        "rw [eq1, val_neg_natCast p (2 * k) (by omega) (by omega)]",
+        "omega"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "unfold Count"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "omega"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "simp refused by inventory (script does not prove the level)",
+      "steps": [
+        "have hp : p.Prime := fact_prime p",
+        "have hodd : p % 2 = 1 := prime_odd_of_ne_two p hp hp2",
+        "unfold Count",
+        "apply card_filter_Ico_iff (p / 2) ((p / 2) / 2) (by omega)",
+        "intro j hj1 hj2",
+        "have hmul : ((-2 : ℤ) : ZMod p) * (j : ZMod p) = -((2 * j : ℕ) : ZMod p) := by push_cast; ring",
+        "rw [hmul, val_neg_natCast p (2 * j) (by omega) (by omega)]",
+        "simp; omega"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.countNegTwo p hp2"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.countNegTwo"
+    }
+  ]
+}

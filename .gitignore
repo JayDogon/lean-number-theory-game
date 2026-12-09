@@ -1,0 +1,11 @@
+.DS_Store
+# Lean
+**/.lake
+**/.i18n/**/*.mo
+# build / test outputs
+/build/
+/tests/browser/node_modules/
+/tests/browser/.cache/
+/tests/browser/out/
+/tests/out/
+*.log

@@ -1,0 +1,76 @@
+{
+  "world": "Clock",
+  "level": 6,
+  "statement": "NTGame.minusOneForcesFour",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hp : p.Prime := Fact.out",
+        "have hodd : p % 2 = 1 := prime_odd_of_ne_two p hp hp2",
+        "by_contra hne",
+        "let k := p / 4",
+        "have hexp : p - 1 = 2 * (2 * k + 1) := by omega",
+        "obtain ⟨r, hr2⟩ := hr",
+        "push_cast at hr2",
+        "have hr0 : r ≠ 0 := by\n  intro h0\n  rw [h0] at hr2\n  have h10 : (1 : ZMod p) = 0 := by\n    calc (1 : ZMod p) = -((0 : ZMod p) ^ 2) := by rw [hr2]; ring\n      _ = 0 := by ring\n  exact one_ne_zero h10",
+        "have hflt : r ^ (p - 1) = 1 := fermat p r hr0",
+        "have hneg : r ^ (p - 1) = -1 := by\n  calc r ^ (p - 1) = r ^ (2 * (2 * k + 1)) := by rw [hexp]\n    _ = (r ^ 2) ^ (2 * k + 1) := pow_mul r 2 (2 * k + 1)\n    _ = (-1 : ZMod p) ^ (2 * k + 1) := by rw [hr2]\n    _ = -1 := neg_one_pow_odd k",
+        "have h20 : (2 : ZMod p) = 0 := by\n  calc (2 : ZMod p) = (1 : ZMod p) + 1 := by ring\n    _ = r ^ (p - 1) + 1 := by rw [hflt]\n    _ = (-1 : ZMod p) + 1 := by rw [hneg]\n    _ = 0 := by ring",
+        "exact two_ne_zero_zmod p hp2 h20"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "have hpr : p.Prime := Fact.out",
+        "have ho : p % 2 = 1 := prime_odd_of_ne_two p hpr hp2",
+        "by_contra hnot1",
+        "have h3 : p % 4 = 3 := by omega",
+        "have heq : p - 1 = 2 * (2 * (p / 4) + 1) := by omega",
+        "obtain ⟨x, hx⟩ := hr",
+        "push_cast at hx",
+        "have hx0 : x ≠ 0 := by\n  intro hz\n  rw [hz] at hx\n  have h1 : (1 : ZMod p) = 0 := by\n    calc (1 : ZMod p) = -((0 : ZMod p) ^ 2) := by rw [hx]; ring\n      _ = 0 := by ring\n  exact one_ne_zero h1",
+        "have h1 := fermat p x hx0",
+        "have hm1 : x ^ (p - 1) = -1 := by\n  rw [heq, pow_mul, hx]\n  exact neg_one_pow_odd (p / 4)",
+        "have h2 : (2 : ZMod p) = 0 := by\n  calc (2 : ZMod p) = (1 : ZMod p) + 1 := by ring\n    _ = x ^ (p - 1) + 1 := by rw [h1]\n    _ = (-1 : ZMod p) + 1 := by rw [hm1]\n    _ = 0 := by ring",
+        "exact two_ne_zero_zmod p hp2 h2"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "have hp : p.Prime := Fact.out",
+        "by_contra hne"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "omega"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "ZMod.pow_card_sub_one_eq_one refused by inventory (script does not prove the level)",
+      "steps": [
+        "obtain ⟨r, hr2⟩ := hr",
+        "have := ZMod.pow_card_sub_one_eq_one"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [],
+  "barriers": [
+    {
+      "name": "unimported supplementary law ZMod.exists_sq_eq_neg_one_iff",
+      "steps": [
+        "have hne3 : p % 4 ≠ 3 := ZMod.exists_sq_eq_neg_one_iff.mp (by obtain ⟨r, hr2⟩ := hr; exact ⟨r, by simpa [sq] using hr2.symm⟩)",
+        "omega"
+      ]
+    }
+  ]
+}

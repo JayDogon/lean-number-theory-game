@@ -1,0 +1,78 @@
+{
+ "world": "Divisors",
+ "level": 5,
+ "statement": "NTGame.intUnits",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "constructor",
+    "· intro h\n  obtain ⟨k, hk⟩ := h\n  have habs : 1 = u.natAbs * k.natAbs := calc\n    1 = (1 : ℤ).natAbs := rfl\n    _ = (u * k).natAbs := by rw [hk]\n    _ = u.natAbs * k.natAbs := Int.natAbs_mul u k\n  have hdvd : u.natAbs ∣ 1 := ⟨k.natAbs, habs⟩\n  have hu1 : u.natAbs = 1 := Iff.mp (natUnit u.natAbs) hdvd\n  rcases Int.natAbs_eq u with hpos | hneg\n  · left\n    rw [hpos, hu1]\n    rfl\n  · right\n    rw [hneg, hu1]\n    rfl",
+    "· intro h\n  rcases h with h1 | hm1\n  · use 1\n    rw [h1]\n    ring\n  · use -1\n    rw [hm1]\n    ring"
+   ]
+  },
+  {
+   "name": "renamed hypotheses / alternate route",
+   "steps": [
+    "constructor",
+    "· intro hd\n  rcases hd with ⟨m, hm⟩\n  have habs : 1 = u.natAbs * m.natAbs := calc\n    1 = (1 : ℤ).natAbs := rfl\n    _ = (u * m).natAbs := by rw [hm]\n    _ = u.natAbs * m.natAbs := Int.natAbs_mul u m\n  have hnat : u.natAbs ∣ 1 := ⟨m.natAbs, habs⟩\n  rw [natUnit] at hnat\n  rcases Int.natAbs_eq u with hp | hn\n  · left\n    omega\n  · right\n    omega",
+    "· intro hcases\n  rcases hcases with hpos | hneg\n  · rw [hpos]\n  · rw [hneg]\n    exact ⟨-1, rfl⟩"
+   ]
+  },
+  {
+   "name": "term proof",
+   "steps": [
+    "exact ⟨fun ⟨k, hk⟩ => by\n  have hu1 : u.natAbs = 1 := Iff.mp (natUnit u.natAbs) ⟨k.natAbs, by rw [← Int.natAbs_mul, ← hk]; rfl⟩\n  rcases Int.natAbs_eq u with hp | hn\n  · exact Or.inl (by omega)\n  · exact Or.inr (by omega), fun h => by\n  rcases h with h1 | hm1\n  · exact ⟨1, by rw [h1]; ring⟩\n  · exact ⟨-1, by rw [hm1]; ring⟩⟩"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "unfinished",
+   "steps": [
+    "constructor",
+    "· intro h\n  left"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong move",
+   "steps": [
+    "constructor",
+    "· intro h\n  left\n  rfl"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "qualified shortcut",
+   "steps": [
+    "exact isUnit_iff_dvd_one.symm.trans Int.isUnit_iff"
+   ],
+   "expect": "error",
+   "rejects": "Int.isUnit_iff"
+  },
+  {
+   "name": "natAbs iff shortcut",
+   "steps": [
+    "constructor",
+    "· intro h\n  obtain ⟨k, hk⟩ := h\n  have h1 : u.natAbs ∣ 1 := ⟨k.natAbs, by rw [← Int.natAbs_mul, ← hk]; rfl⟩\n  exact Iff.mp Int.natAbs_eq_iff (Iff.mp (natUnit u.natAbs) h1)",
+    "· intro h\n  rcases h with h1 | hm1\n  · rw [h1]\n  · rw [hm1]\n    exact ⟨-1, rfl⟩"
+   ],
+   "expect": "error",
+   "rejects": "Int.natAbs_eq_iff"
+  },
+  {
+   "name": "Int.natAbs_eq_iff projection (dot notation)",
+   "steps": [
+    "constructor",
+    "· intro h\n  obtain ⟨k, hk⟩ := h\n  have habs : 1 = u.natAbs * k.natAbs := calc\n    1 = (1 : ℤ).natAbs := rfl\n    _ = (u * k).natAbs := by rw [hk]\n    _ = u.natAbs * k.natAbs := Int.natAbs_mul u k\n  have hu1 : u.natAbs = 1 := Iff.mp (natUnit u.natAbs) ⟨k.natAbs, habs⟩\n  exact Int.natAbs_eq_iff.mp hu1",
+    "· intro h\n  rcases h with h1 | hm1\n  · use 1\n    rw [h1]\n    ring\n  · use -1\n    rw [hm1]\n    ring"
+   ],
+   "expect": "error",
+   "rejects": "Int.natAbs_eq_iff",
+   "engine": "adapter"
+  }
+ ]
+}

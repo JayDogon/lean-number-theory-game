@@ -1,0 +1,67 @@
+{
+  "world": "Cox",
+  "level": 2,
+  "statement": "NTGame.negTwoRoot",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "letI : Fact p.Prime := ⟨hp⟩",
+        "have hodd : p % 2 = 1 := prime_odd_of_ne_two p hp hp2",
+        "have h0 : ((-2 : ℤ) : ZMod p) ≠ 0 := by\n  intro h\n  apply two_ne_zero_zmod p hp2\n  have hneg : -((-2 : ℤ) : ZMod p) = (2 : ZMod p) := by push_cast; ring\n  rw [← hneg, h]\n  ring",
+        "have hleg : legendreSym p (-2) = (-1 : ℤ) ^ ((p / 2) / 2) := by\n  rw [gauss_lemma_count p hp2 (-2) h0, countNegTwo p hp2]",
+        "have hroot_iff : Root 2 p ↔ legendreSym p (-2) = 1 := by\n  rw [legendreSym_eq_one_iff p (-2) h0, isSquare_iff_sq]\n  unfold Root\n  have hcast : ((-2 : ℤ) : ZMod p) = -((2 : ℤ) : ZMod p) := by push_cast; ring\n  rw [hcast]",
+        "rw [hroot_iff, hleg]",
+        "constructor",
+        "· intro h1\n  by_cases h13 : p % 8 = 1 ∨ p % 8 = 3\n  · exact h13\n  · exfalso\n    have he : (p / 2) / 2 = 2 * (p / 8) + 1 := by omega\n    rw [he, neg_one_pow_odd] at h1\n    omega",
+        "· intro h13\n  have he : (p / 2) / 2 = 2 * (p / 8) := by omega\n  rw [he, neg_one_pow_even]"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "letI : Fact p.Prime := ⟨hp⟩",
+        "have odd_p := prime_odd_of_ne_two p hp hp2",
+        "have nz : ((-2 : ℤ) : ZMod p) ≠ 0 := by\n  intro z\n  apply two_ne_zero_zmod p hp2\n  have e : (2 : ZMod p) = -((-2 : ℤ) : ZMod p) := by push_cast; ring\n  rw [e, z]; ring",
+        "have gl : legendreSym p (-2) = (-1 : ℤ) ^ ((p / 2) / 2) := by\n  rw [gauss_lemma_count p hp2 (-2) nz, countNegTwo p hp2]",
+        "constructor",
+        "· intro hr\n  obtain ⟨r, hsq⟩ := hr\n  have isq : IsSquare ((-2 : ℤ) : ZMod p) := by\n    rw [isSquare_iff_sq]\n    refine ⟨r, ?_⟩\n    rw [hsq]; push_cast; ring\n  have l1 : legendreSym p (-2) = 1 := (legendreSym_eq_one_iff p (-2) nz).mpr isq\n  rw [gl] at l1\n  by_cases hmod : p % 8 = 1 ∨ p % 8 = 3\n  · exact hmod\n  · exfalso\n    have k : (p / 2) / 2 = 2 * (p / 8) + 1 := by omega\n    rw [k, neg_one_pow_odd] at l1\n    omega",
+        "· intro hmod\n  have k : (p / 2) / 2 = 2 * (p / 8) := by omega\n  have l1 : legendreSym p (-2) = 1 := by rw [gl, k, neg_one_pow_even]\n  have isq : IsSquare ((-2 : ℤ) : ZMod p) := (legendreSym_eq_one_iff p (-2) nz).mp l1\n  obtain ⟨r, hr⟩ := (isSquare_iff_sq ((-2 : ℤ) : ZMod p)).mp isq\n  refine ⟨r, ?_⟩\n  rw [hr]; push_cast; ring"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "constructor"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "omega"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.negTwoRoot p hp hp2"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.negTwoRoot"
+    }
+  ],
+  "barriers": [
+    {
+      "name": "supplementary reciprocity law (ZMod.exists_sq_eq_neg_two_iff)",
+      "steps": [
+        "exact ZMod.exists_sq_eq_neg_two_iff hp2"
+      ]
+    }
+  ]
+}

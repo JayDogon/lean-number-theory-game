@@ -1,0 +1,65 @@
+{
+  "world": "Lattice",
+  "level": 2,
+  "statement": "NTGame.boxCollision",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hcard : Fintype.card (ZMod p) < Fintype.card (Box (Nat.sqrt p)) := by\n  unfold Box\n  rw [card_zmod_eq, card_prod_eq, card_fin_eq]\n  obtain ⟨_, hup⟩ := primeBetweenSquares p (fact_prime p)\n  have hsq : (Nat.sqrt p + 1) ^ 2 = (Nat.sqrt p + 1) * (Nat.sqrt p + 1) := by ring\n  omega",
+        "exact pigeonhole_card_lt (key p r) hcard"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "apply pigeonhole_card_lt (key p r)",
+        "unfold Box",
+        "rw [card_zmod_eq, card_prod_eq, card_fin_eq]",
+        "obtain ⟨_, hgt⟩ := primeBetweenSquares p (fact_prime p)",
+        "nlinarith"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact pigeonhole_card_lt (key p r) (by\n  unfold Box\n  rw [card_zmod_eq, card_prod_eq, card_fin_eq]\n  obtain ⟨_, hup⟩ := primeBetweenSquares p (fact_prime p)\n  nlinarith)"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "apply pigeonhole_card_lt (key p r)"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "exact rfl"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "raw Mathlib pigeonhole not unlocked",
+      "steps": [
+        "have hcard : Fintype.card (ZMod p) < Fintype.card (Box (Nat.sqrt p)) := by\n  unfold Box\n  rw [card_zmod_eq, card_prod_eq, card_fin_eq]\n  obtain ⟨_, hup⟩ := primeBetweenSquares p (fact_prime p)\n  nlinarith",
+        "exact Fintype.exists_ne_map_eq_of_card_lt (key p r) hcard"
+      ],
+      "expect": "error",
+      "rejects": "Fintype.exists_ne_map_eq_of_card_lt"
+    },
+    {
+      "name": "own statement rejected",
+      "steps": [
+        "exact boxCollision p r"
+      ],
+      "expect": "error",
+      "rejects": "boxCollision"
+    }
+  ]
+}

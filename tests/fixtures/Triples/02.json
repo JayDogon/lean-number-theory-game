@@ -1,0 +1,57 @@
+{
+  "world": "Triples",
+  "level": 2,
+  "statement": "NTGame.oppositeLegs",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "obtain ⟨hsq, hcop⟩ := h",
+        "have hpar : x % 2 ≠ y % 2 := by\n  intro heq\n  rcases nat_mod_two_cases x with hx | hx\n  · have hy : y % 2 = 0 := by omega\n    have h2x : 2 ∣ x := dvd_two_of_mod_two_eq_zero x hx\n    have h2y : 2 ∣ y := dvd_two_of_mod_two_eq_zero y hy\n    have h2g : 2 ∣ Nat.gcd x y := (gcdTest 2 x y).mpr ⟨h2x, h2y⟩\n    rw [hcop] at h2g\n    have h21 : 2 = 1 := (natUnit 2).mp h2g\n    omega\n  · have hy : y % 2 = 1 := by omega\n    have hx4 : x ^ 2 % 4 = 1 := odd_sq_mod_four x hx\n    have hy4 : y ^ 2 % 4 = 1 := odd_sq_mod_four y hy\n    have hz4 : z ^ 2 % 4 = 2 := by rw [← hsq, nat_add_mod, hx4, hy4]\n    obtain ⟨hz01, _⟩ := squaresAtFour (z : ℤ) 0\n    have hzcast : ((z ^ 2 % 4 : ℕ) : ℤ) = (z : ℤ) ^ 2 % 4 := natCast_sq_emod_four z\n    rw [hz4] at hzcast\n    omega",
+        "have hz2 : z % 2 = 1 := by\n  have hzsq : z ^ 2 % 2 = z % 2 := nat_sq_mod_two z\n  have hxsq : x ^ 2 % 2 = x % 2 := nat_sq_mod_two x\n  have hysq : y ^ 2 % 2 = y % 2 := nat_sq_mod_two y\n  have hsum : z ^ 2 % 2 = (x ^ 2 % 2 + y ^ 2 % 2) % 2 := by\n    rw [← hsq, nat_add_mod]\n  omega",
+        "exact ⟨hpar, hz2⟩"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "rcases h with ⟨eq_sq, cop⟩",
+        "have diff_par : x % 2 ≠ y % 2 := by\n  intro same\n  rcases nat_mod_two_cases y with hy | hy\n  · have hx : x % 2 = 0 := by omega\n    have d1 : 2 ∣ x := dvd_two_of_mod_two_eq_zero x hx\n    have d2 : 2 ∣ y := dvd_two_of_mod_two_eq_zero y hy\n    have dg : 2 ∣ Nat.gcd x y := (gcdTest 2 x y).mpr ⟨d1, d2⟩\n    rw [cop] at dg\n    have u : 2 = 1 := (natUnit 2).mp dg\n    omega\n  · have hx : x % 2 = 1 := by omega\n    have a4 := odd_sq_mod_four x hx\n    have b4 := odd_sq_mod_four y hy\n    have c4 : z ^ 2 % 4 = 2 := by rw [← eq_sq, nat_add_mod, a4, b4]\n    obtain ⟨z01, _⟩ := squaresAtFour (z : ℤ) 0\n    have zc := natCast_sq_emod_four z\n    rw [c4] at zc\n    omega",
+        "constructor",
+        "· exact diff_par",
+        "· have s1 := nat_sq_mod_two x\n  have s2 := nat_sq_mod_two y\n  have s3 := nat_sq_mod_two z\n  have hs : z ^ 2 % 2 = (x ^ 2 % 2 + y ^ 2 % 2) % 2 := by rw [← eq_sq, nat_add_mod]\n  omega"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": ["obtain ⟨hsq, hcop⟩ := h", "constructor"],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": ["obtain ⟨hsq, hcop⟩ := h", "omega"],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "unreleased Mathlib shortcut (Nat.dvd_one)",
+      "steps": [
+        "obtain ⟨hsq, hcop⟩ := h",
+        "have hpar : x % 2 ≠ y % 2 := by\n  intro heq\n  rcases nat_mod_two_cases x with hx | hx\n  · have hy : y % 2 = 0 := by omega\n    have h2g : 2 ∣ Nat.gcd x y := (gcdTest 2 x y).mpr ⟨dvd_two_of_mod_two_eq_zero x hx, dvd_two_of_mod_two_eq_zero y hy⟩\n    rw [hcop] at h2g\n    have h21 : 2 = 1 := (Nat.dvd_one).mp h2g\n    omega\n  · have hy : y % 2 = 1 := by omega\n    have hz4 : z ^ 2 % 4 = 2 := by rw [← hsq, nat_add_mod, odd_sq_mod_four x hx, odd_sq_mod_four y hy]\n    obtain ⟨hz01, _⟩ := squaresAtFour (z : ℤ) 0\n    have hzcast := natCast_sq_emod_four z\n    rw [hz4] at hzcast\n    omega",
+        "have hz2 : z % 2 = 1 := by\n  have hzsq := nat_sq_mod_two z\n  have hxsq := nat_sq_mod_two x\n  have hysq := nat_sq_mod_two y\n  have hsum : z ^ 2 % 2 = (x ^ 2 % 2 + y ^ 2 % 2) % 2 := by rw [← hsq, nat_add_mod]\n  omega",
+        "exact ⟨hpar, hz2⟩"
+      ],
+      "expect": "error",
+      "rejects": "Nat.dvd_one"
+    },
+    {
+      "name": "self recursion",
+      "steps": ["exact NTGame.oppositeLegs x y z h"],
+      "expect": "error",
+      "rejects": "NTGame.oppositeLegs"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "world": "Progressions",
+  "level": 2,
+  "statement": "NTGame.minusFactor",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "induction N using Nat.strong_induction_on with\n| ind N ih =>\n  have hN1 : 1 < N := by rcases hq with rfl | rfl <;> omega\n  obtain ⟨p, hp, hpN⟩ := primeFactor N hN1\n  obtain ⟨b, hb⟩ := hpN\n  have hp2 : 2 ≤ p := hp.two_le\n  have hb0 : 0 < b := by\n    by_contra h0\n    have hbz : b = 0 := by omega\n    rw [hbz] at hb\n    omega\n  have hbN : b < N := by\n    have h2b : 2 * b ≤ p * b := Nat.mul_le_mul_right b hp2\n    omega\n  have hmod : (p * b) % q = q - 1 := by\n    rw [← hb]\n    exact h\n  rcases minusProduct q p b hq hmod with hpmod | hbmod\n  · exact ⟨p, hp, ⟨b, hb⟩, hpmod⟩\n  · obtain ⟨r, hrp, hrb, hrmod⟩ := ih b hbN hbmod\n    have hbN_dvd : b ∣ N := ⟨p, by rw [hb, Nat.mul_comm]⟩\n    exact ⟨r, hrp, chainDivisor r b N hrb hbN_dvd, hrmod⟩"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "induction N using Nat.strong_induction_on with\n| ind M step =>\n  have hgt1 : 1 < M := by rcases hq with rfl | rfl <;> omega\n  obtain ⟨d, hd, hdM⟩ := primeFactor M hgt1\n  obtain ⟨k, hk⟩ := hdM\n  have hd2 : 2 ≤ d := hd.two_le\n  have hkpos : 0 < k := by\n    by_contra hkz\n    have hk0 : k = 0 := by omega\n    rw [hk0] at hk\n    omega\n  have hklt : k < M := by\n    have hmul : 2 * k ≤ d * k := Nat.mul_le_mul_right k hd2\n    omega\n  have hprod : (d * k) % q = q - 1 := by\n    rw [← hk]\n    exact h\n  rcases minusProduct q d k hq hprod with hdmod | hkmod\n  · refine ⟨d, hd, ⟨k, hk⟩, hdmod⟩\n  · obtain ⟨s, hsp, hsk, hsmod⟩ := step k hklt hkmod\n    have hkM : k ∣ M := ⟨d, by rw [hk, Nat.mul_comm]⟩\n    exact ⟨s, hsp, chainDivisor s k M hsk hkM, hsmod⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "induction N using Nat.strong_induction_on with\n| ind N ih =>\n  have hN1 : 1 < N := by rcases hq with rfl | rfl <;> omega"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (taking arbitrary primeFactor without minusProduct)",
+      "steps": [
+        "have hN1 : 1 < N := by rcases hq with rfl | rfl <;> omega",
+        "obtain ⟨p, hp, hpN⟩ := primeFactor N hN1",
+        "exact ⟨p, hp, hpN, by omega⟩"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "Nat.minFac_prime refused by inventory (script does not prove the level)",
+      "steps": [
+        "have hN1 : 1 < N := by rcases hq with rfl | rfl <;> omega",
+        "have hp : N.minFac.Prime := Nat.minFac_prime (by omega)"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": []
+}

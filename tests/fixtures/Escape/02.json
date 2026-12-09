@@ -1,0 +1,60 @@
+{
+ "world": "Escape",
+ "level": 2,
+ "statement": "NTGame.avoidOne",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "have htz : (p : ℤ) ∣ (t : ℤ) := Iff.mpr (natCast_dvd_natCast_iff p t) ht",
+    "have hvz : (p : ℤ) ∣ (v : ℤ) := Iff.mpr (natCast_dvd_natCast_iff p v) hv",
+    "have h2 := Nat.Prime.two_le hp",
+    "constructor",
+    "· intro hvt\n  have h1 := linearCombo (p : ℤ) (v : ℤ) (t : ℤ) 1 (-1) hvz htz\n  have hone : 1 * (v : ℤ) + (-1) * (t : ℤ) = 1 := by\n    rw [hvt]\n    push_cast\n    ring\n  rw [hone, ← natCast_one_eq] at h1\n  have hp1 : p = 1 := Iff.mp (natUnit p) (Iff.mp (natCast_dvd_natCast_iff p 1) h1)\n  omega",
+    "· intro hvt\n  have h1 := linearCombo (p : ℤ) (t : ℤ) (v : ℤ) 1 (-1) htz hvz\n  have hone : 1 * (t : ℤ) + (-1) * (v : ℤ) = 1 := by\n    rw [← hvt]\n    push_cast\n    ring\n  rw [hone, ← natCast_one_eq] at h1\n  have hp1 : p = 1 := Iff.mp (natUnit p) (Iff.mp (natCast_dvd_natCast_iff p 1) h1)\n  omega"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "first half only",
+   "steps": [
+    "have htz : (p : ℤ) ∣ (t : ℤ) := Iff.mpr (natCast_dvd_natCast_iff p t) ht",
+    "have hvz : (p : ℤ) ∣ (v : ℤ) := Iff.mpr (natCast_dvd_natCast_iff p v) hv",
+    "have h2 := Nat.Prime.two_le hp",
+    "constructor",
+    "· intro hvt\n  have h1 := linearCombo (p : ℤ) (v : ℤ) (t : ℤ) 1 (-1) hvz htz\n  have hone : 1 * (v : ℤ) + (-1) * (t : ℤ) = 1 := by\n    rw [hvt]\n    push_cast\n    ring\n  rw [hone, ← natCast_one_eq] at h1\n  have hp1 : p = 1 := Iff.mp (natUnit p) (Iff.mp (natCast_dvd_natCast_iff p 1) h1)\n  omega"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "omega alone cannot see divisibility",
+   "steps": [
+    "constructor",
+    "· intro hvt\n  omega",
+    "· intro hvt\n  omega"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "Nat.dvd_sub' then Nat.Prime.eq_one_of_self_dvd",
+   "steps": [
+    "constructor",
+    "· intro hvt\n  rw [hvt] at hv\n  have := (Nat.dvd_add_right ht).mp hv\n  exact hp.one_lt.ne' (Nat.dvd_one.mp this)",
+    "· intro hvt\n  rw [← hvt] at ht\n  have := (Nat.dvd_add_right hv).mp ht\n  exact hp.one_lt.ne' (Nat.dvd_one.mp this)"
+   ],
+   "expect": "error",
+   "rejects": "Nat.dvd_add_right"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact avoidOne p t v hp ht hv"
+   ],
+   "expect": "error",
+   "rejects": "avoidOne"
+  }
+ ]
+}
