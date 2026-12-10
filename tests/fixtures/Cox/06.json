@@ -1,0 +1,62 @@
+{
+  "world": "Cox",
+  "level": 6,
+  "statement": "NTGame.removeThreeNorm",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "unfold Q at h",
+        "rcases hm with hm2 | hm3",
+        "· exfalso\n  rw [hm2] at h\n  obtain ⟨ha4, _⟩ := squaresAtFour a 0\n  obtain ⟨hb4, _⟩ := squaresAtFour b 0\n  have hsum : (a ^ 2 + 3 * b ^ 2) % 4 = (a ^ 2 % 4 + (3 * b ^ 2) % 4) % 4 :=\n    int_add_emod (a ^ 2) (3 * b ^ 2) 4\n  have hmul : (3 * b ^ 2) % 4 = (3 % 4 * (b ^ 2 % 4)) % 4 := int_mul_emod 3 (b ^ 2) 4\n  rw [h] at hsum\n  rcases ha4 with ha0 | ha1\n  · rcases hb4 with hb0 | hb1\n    · rw [ha0, hmul, hb0] at hsum\n      omega\n    · rw [ha0, hmul, hb1] at hsum\n      omega\n  · rcases hb4 with hb0 | hb1\n    · rw [ha1, hmul, hb0] at hsum\n      omega\n    · rw [ha1, hmul, hb1] at hsum\n      omega",
+        "· rw [hm3] at h\n  have ha3sq : a ^ 2 % 3 = 0 := by omega\n  have ha3 : a % 3 = 0 := by\n    rw [int_sq_emod a 3] at ha3sq\n    rcases int_emod_three_cases a with h0 | h1 | h2\n    · exact h0\n    · rw [h1] at ha3sq\n      norm_num at ha3sq\n    · rw [h2] at ha3sq\n      norm_num at ha3sq\n  let c := a / 3\n  have ha : a = 3 * c := by omega\n  refine ⟨b, c, ?_⟩\n  unfold Q\n  have h3 : (b ^ 2 + 3 * c ^ 2) * 3 = p * 3 := by\n    rw [← h, ha]\n    ring\n  linarith"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "unfold Q at h",
+        "rcases hm with eq2 | eq3",
+        "· exfalso\n  rw [eq2] at h\n  obtain ⟨a4, _⟩ := squaresAtFour a 0\n  obtain ⟨b4, _⟩ := squaresAtFour b 0\n  have s4 := int_add_emod (a ^ 2) (3 * b ^ 2) 4\n  have m4 := int_mul_emod 3 (b ^ 2) 4\n  rw [h] at s4\n  rcases a4 with a0 | a1\n  · rcases b4 with b0 | b1\n    · rw [a0, m4, b0] at s4; omega\n    · rw [a0, m4, b1] at s4; omega\n  · rcases b4 with b0 | b1\n    · rw [a1, m4, b0] at s4; omega\n    · rw [a1, m4, b1] at s4; omega",
+        "· rw [eq3] at h\n  have a3sq : a ^ 2 % 3 = 0 := by omega\n  have a3 : a % 3 = 0 := by\n    rw [int_sq_emod a 3] at a3sq\n    rcases int_emod_three_cases a with r0 | r1 | r2\n    · exact r0\n    · rw [r1] at a3sq; omega\n    · rw [r2] at a3sq; omega\n  let c := a / 3\n  use b, c\n  unfold Q\n  have ea : a = 3 * c := by omega\n  have e3 : (b ^ 2 + 3 * c ^ 2) * 3 = p * 3 := by rw [← h, ea]; ring\n  omega"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "unfold Q at h",
+        "rcases hm with hm2 | hm3"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "use a / 3, b / 3",
+        "unfold Q at *",
+        "linarith"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "simp refused by inventory (script does not prove the level)",
+      "steps": [
+        "simp [Q] at *",
+        "omega"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.removeThreeNorm p a b m ho hm h"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.removeThreeNorm"
+    }
+  ]
+}

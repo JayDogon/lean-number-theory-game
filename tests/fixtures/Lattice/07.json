@@ -1,0 +1,67 @@
+{
+  "world": "Lattice",
+  "level": 7,
+  "statement": "NTGame.twoSquaresPrime",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "constructor",
+        "· intro hrep\n  obtain ⟨a, b, hab⟩ := hrep\n  unfold Q at hab\n  by_cases hp2 : p = 2\n  · left\n    exact hp2\n  · right\n    have hodd : p % 2 = 1 := prime_odd_of_ne_two p hp hp2\n    obtain ⟨_, hne3⟩ := squaresAtFour a b\n    have hsum : a ^ 2 + b ^ 2 = (p : ℤ) := by linarith\n    rw [hsum] at hne3\n    omega",
+        "· intro h\n  have hroot : Root 1 p := Iff.mpr (minusOneClock p hp) h\n  exact twoSquaresFromRoot p hp hroot"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route (explicit (1, 1) at p = 2)",
+      "steps": [
+        "constructor",
+        "· intro h\n  obtain ⟨x, y, hxy⟩ := h\n  unfold Q at hxy\n  by_cases h2 : p = 2\n  · left\n    exact h2\n  · right\n    have hodd := prime_odd_of_ne_two p hp h2\n    obtain ⟨_, hno3⟩ := squaresAtFour x y\n    have heq : x ^ 2 + y ^ 2 = (p : ℤ) := by linarith\n    rw [heq] at hno3\n    omega",
+        "· intro hmod\n  rcases hmod with hp2 | h1\n  · refine ⟨1, 1, ?_⟩\n    unfold Q\n    rw [hp2]\n    norm_num\n  · exact twoSquaresFromRoot p hp (Iff.mpr (minusOneClock p hp) (Or.inr h1))"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact ⟨fun ⟨a, b, hab⟩ => by\n  unfold Q at hab\n  by_cases hp2 : p = 2\n  · exact Or.inl hp2\n  · have hodd := prime_odd_of_ne_two p hp hp2\n    obtain ⟨_, hne3⟩ := squaresAtFour a b\n    have hsum : a ^ 2 + b ^ 2 = (p : ℤ) := by linarith\n    rw [hsum] at hne3\n    exact Or.inr (by omega), fun h => twoSquaresFromRoot p hp (Iff.mpr (minusOneClock p hp) h)⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "constructor"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (assuming p % 4 = 1 directly without checking p = 2)",
+      "steps": [
+        "constructor",
+        "· intro hrep\n  right\n  omega",
+        "· intro h\n  exact twoSquaresFromRoot p hp (Iff.mpr (minusOneClock p hp) h)"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "solver on open task",
+      "steps": [
+        "constructor",
+        "· intro hrep\n  obtain ⟨a, b, hab⟩ := hrep\n  unfold Q at hab\n  by_cases hp2 : p = 2\n  · simp [hp2]\n  · right\n    have hodd := prime_odd_of_ne_two p hp hp2\n    obtain ⟨_, hne3⟩ := squaresAtFour a b\n    have hsum : a ^ 2 + b ^ 2 = (p : ℤ) := by linarith\n    rw [hsum] at hne3\n    omega",
+        "· intro h\n  exact twoSquaresFromRoot p hp (Iff.mpr (minusOneClock p hp) h)"
+      ],
+      "expect": "error",
+      "rejects": "simp"
+    },
+    {
+      "name": "own statement rejected",
+      "steps": [
+        "exact twoSquaresPrime p hp"
+      ],
+      "expect": "error",
+      "rejects": "twoSquaresPrime"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "world": "Triples",
+  "level": 8,
+  "statement": "NTGame.primitiveTriples",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "constructor",
+        "· intro h\n  obtain ⟨hpar, _⟩ := oppositeLegs x y z h\n  by_cases ho : x % 2 = 1\n  · obtain ⟨m, k, hP, hz, hx', hy'⟩ := readParameters x y z hx hy h ho\n    refine ⟨m, k, hP, hz, ?_⟩\n    left\n    exact ⟨hx', hy'⟩\n  · have hyo : y % 2 = 1 := by omega\n    obtain ⟨hsq, hcop⟩ := h\n    have hswap : T y x z := ⟨by rw [Nat.add_comm]; exact hsq, coprime_symm x y hcop⟩\n    obtain ⟨m, k, hP, hz, hy', hx'⟩ := readParameters y x z hy hx hswap hyo\n    refine ⟨m, k, hP, hz, ?_⟩\n    right\n    exact ⟨hy', hx'⟩",
+        "· intro h\n  obtain ⟨m, k, hP, hz, hL⟩ := h\n  have hT := makeTriangle m k hP\n  rcases hL with ⟨hx', hy'⟩ | ⟨hy', hx'⟩\n  · rw [hx', hy', hz]\n    exact hT\n  · rw [hx', hy', hz]\n    obtain ⟨hsq, hcop⟩ := hT\n    exact ⟨by rw [Nat.add_comm]; exact hsq, coprime_symm (m ^ 2 - k ^ 2) (2 * m * k) hcop⟩"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "constructor",
+        "· intro hT\n  obtain ⟨par, _⟩ := oppositeLegs x y z hT\n  by_cases hy_odd : y % 2 = 1\n  · obtain ⟨eq_sq, cop⟩ := hT\n    have swapped : T y x z := ⟨by rw [Nat.add_comm]; exact eq_sq, coprime_symm x y cop⟩\n    obtain ⟨a, b, hP, hz, hy', hx'⟩ := readParameters y x z hy hx swapped hy_odd\n    refine ⟨a, b, hP, hz, ?_⟩\n    right\n    exact ⟨hy', hx'⟩\n  · have hx_odd : x % 2 = 1 := by omega\n    obtain ⟨a, b, hP, hz, hx', hy'⟩ := readParameters x y z hx hy hT hx_odd\n    refine ⟨a, b, hP, hz, ?_⟩\n    left\n    exact ⟨hx', hy'⟩",
+        "· intro hex\n  obtain ⟨a, b, hP, hz, legs⟩ := hex\n  have tri := makeTriangle a b hP\n  rcases legs with ⟨hx', hy'⟩ | ⟨hy', hx'⟩\n  · rw [hx', hy', hz]; exact tri\n  · rw [hx', hy', hz]\n    obtain ⟨eq_sq, cop⟩ := tri\n    exact ⟨by rw [Nat.add_comm]; exact eq_sq, coprime_symm (a ^ 2 - b ^ 2) (2 * a * b) cop⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "constructor"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "constructor",
+        "· intro h; omega"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "simp refused by inventory (script does not prove the level)",
+      "steps": [
+        "constructor",
+        "· intro h; simp [T, Params, Legs] at *",
+        "· intro h; simp [T, Params, Legs] at *"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.primitiveTriples x y z hx hy"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.primitiveTriples"
+    }
+  ],
+  "barriers": [
+    {
+      "name": "packaged classification theorem (PythagoreanTriple.coprime_classification)",
+      "steps": [
+        "exact PythagoreanTriple.coprime_classification"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "world": "Clock",
+  "level": 4,
+  "statement": "NTGame.orderDivides",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "let d := orderOf u",
+        "have hd : 0 < d := orderOf_pos_units p u",
+        "have hud : u ^ d = 1 := pow_orderOf_eq_one_units p u",
+        "let q := k / d",
+        "let r := k % d",
+        "have hdiv : r + d * q = k := Nat.mod_add_div k d",
+        "have hrlt : r < d := Nat.mod_lt k hd",
+        "have hur : u ^ r = 1 := by\n  have h1 : u ^ r * (u ^ d) ^ q = 1 := by\n    rw [← pow_mul, ← pow_add, hdiv]\n    exact h\n  rw [hud, one_pow, mul_one] at h1\n  exact h1",
+        "have hr0 : r = 0 := by\n  by_contra hrne\n  have hrpos : 0 < r := by omega\n  have hle : d ≤ r := orderOf_le_of_pow_eq_one_units p u hrpos hur\n  omega",
+        "refine ⟨q, ?_⟩",
+        "rw [← hdiv, hr0]",
+        "ring"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "have hpos : 0 < orderOf u := orderOf_pos_units p u",
+        "have hord : u ^ orderOf u = 1 := pow_orderOf_eq_one_units p u",
+        "let quot := k / orderOf u",
+        "let rem := k % orderOf u",
+        "have heq : rem + orderOf u * quot = k := Nat.mod_add_div k (orderOf u)",
+        "have hlt : rem < orderOf u := Nat.mod_lt k hpos",
+        "have hrem : u ^ rem = 1 := by\n  have hmul : u ^ rem * (u ^ orderOf u) ^ quot = 1 := by\n    rw [← pow_mul, ← pow_add, heq]\n    exact h\n  rw [hord, one_pow, mul_one] at hmul\n  exact hmul",
+        "have hz : rem = 0 := by\n  by_contra hnz\n  have hle := orderOf_le_of_pow_eq_one_units p u (by omega) hrem\n  omega",
+        "use quot",
+        "rw [← heq, hz]",
+        "ring"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "let d := orderOf u",
+        "have hd : 0 < d := orderOf_pos_units p u"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "exact ⟨1, rfl⟩"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "packaged orderOf_dvd_of_pow_eq_one",
+      "steps": [
+        "exact orderOf_dvd_of_pow_eq_one h"
+      ],
+      "expect": "error",
+      "rejects": "orderOf_dvd_of_pow_eq_one"
+    }
+  ]
+}

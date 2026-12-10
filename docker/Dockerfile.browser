@@ -1,0 +1,7 @@
+# Browser test runner (gate 6). Official Playwright image pinned to the lockfile's version.
+FROM mcr.microsoft.com/playwright:v1.65.2-noble
+WORKDIR /tests
+COPY tests/browser/package.json tests/browser/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY tests/browser/ ./
+ENTRYPOINT ["npx", "playwright", "test"]

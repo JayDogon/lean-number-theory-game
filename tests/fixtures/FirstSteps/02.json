@@ -1,0 +1,44 @@
+{
+ "world": "FirstSteps",
+ "level": 2,
+ "statement": "NTGame.readContext",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "exact h"
+   ]
+  },
+  {
+   "name": "parenthesised term",
+   "steps": [
+    "exact (h)"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "wrong name",
+   "steps": [
+    "exact n"
+   ],
+   "expect": "error"
+  },
+  {
+   "name": "unfinished",
+   "steps": [],
+   "expect": "incomplete"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "assumption",
+   "steps": [
+    "assumption"
+   ],
+   "expect": "error",
+   "rejects": "assumption"
+  }
+ ],
+ "note": "By design this level has one move: `exact` is the only tactic unlocked besides `rfl`, and `rfl` does not apply."
+}

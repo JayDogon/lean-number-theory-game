@@ -1,0 +1,56 @@
+{
+  "world": "Progressions",
+  "level": 5,
+  "statement": "NTGame.fiveSix",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "intro n",
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n",
+        "have hmod : (6 * Nat.factorial n - 1) % 6 = 6 - 1 := by omega",
+        "obtain ⟨p, hp, hpdvd, hpmod⟩ := minusFactor 6 (6 * Nat.factorial n - 1) (by right; rfl) hmod",
+        "have hlt : n < p := newMinusFactor 6 n p (by right; rfl) hp hpdvd",
+        "exact ⟨p, hlt, hp, hpmod⟩"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "intro m",
+        "have hpos : 0 < Nat.factorial m := Nat.factorial_pos m",
+        "have hrem : (6 * Nat.factorial m - 1) % 6 = 6 - 1 := by omega",
+        "obtain ⟨r, hrp, hrdvd, hrmod⟩ := minusFactor 6 (6 * Nat.factorial m - 1) (Or.inr rfl) hrem",
+        "refine ⟨r, ?_, hrp, hrmod⟩",
+        "exact newMinusFactor 6 m r (Or.inr rfl) hrp hrdvd"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "intro n",
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (applying threeFour directly)",
+      "steps": [
+        "exact threeFour"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [],
+  "barriers": [
+    {
+      "name": "packaged Dirichlet AP theorem Nat.forall_exists_prime_gt_and_modEq",
+      "steps": [
+        "intro n",
+        "have := Nat.forall_exists_prime_gt_and_modEq"
+      ]
+    }
+  ]
+}

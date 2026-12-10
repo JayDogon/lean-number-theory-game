@@ -1,0 +1,76 @@
+{
+ "world": "Divisors",
+ "level": 7,
+ "statement": "NTGame.linearCombo",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "obtain ⟨u, hu⟩ := ha",
+    "obtain ⟨v, hv⟩ := hb",
+    "use s * u + t * v",
+    "rw [hu, hv]",
+    "ring"
+   ]
+  },
+  {
+   "name": "renamed hypotheses / alternate route",
+   "steps": [
+    "rcases ha with ⟨x, hx⟩",
+    "rcases hb with ⟨y, hy⟩",
+    "refine ⟨s * x + t * y, ?_⟩",
+    "rw [hx, hy]",
+    "ring"
+   ]
+  },
+  {
+   "name": "term proof",
+   "steps": [
+    "obtain ⟨u, hu⟩ := ha",
+    "obtain ⟨v, hv⟩ := hb",
+    "exact ⟨s * u + t * v, by rw [hu, hv]; ring⟩"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "unfinished",
+   "steps": [
+    "obtain ⟨u, hu⟩ := ha",
+    "obtain ⟨v, hv⟩ := hb",
+    "refine ⟨s * u + t * v, ?_⟩"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong move (wrong witness)",
+   "steps": [
+    "obtain ⟨u, hu⟩ := ha",
+    "obtain ⟨v, hv⟩ := hb",
+    "use u + v",
+    "rw [hu, hv]",
+    "ring"
+   ],
+   "expect": "incomplete",
+   "note": "ring falls back to ring_nf and leaves the goal unsolved; no severity-1 diagnostic on the step"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "qualified shortcut",
+   "steps": [
+    "exact dvd_add (dvd_mul_of_dvd_right ha s) (dvd_mul_of_dvd_right hb t)"
+   ],
+   "expect": "error",
+   "rejects": "dvd_add"
+  },
+  {
+   "name": "own statement rejected",
+   "steps": [
+    "exact linearCombo d a b s t ha hb"
+   ],
+   "expect": "error",
+   "rejects": "linearCombo"
+  }
+ ]
+}

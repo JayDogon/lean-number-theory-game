@@ -1,0 +1,63 @@
+{
+ "world": "Euclid",
+ "level": 5,
+ "statement": "NTGame.primeOrCoprime",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "have hg := Nat.Prime.eq_one_or_self_of_dvd hp (Nat.gcd p a) (Nat.gcd_dvd_left p a)",
+    "rcases hg with h1 | hpg",
+    "· exact h1",
+    "· exfalso\n  apply ha\n  rw [← hpg]\n  exact Nat.gcd_dvd_right p a"
+   ]
+  },
+  {
+   "name": "method notation and term",
+   "steps": [
+    "rcases hp.eq_one_or_self_of_dvd (Nat.gcd p a) (Nat.gcd_dvd_left p a) with h1 | hpg",
+    "· exact h1",
+    "· exfalso\n  exact ha (hpg ▸ Nat.gcd_dvd_right p a)"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "one case",
+   "steps": [
+    "have hg := Nat.Prime.eq_one_or_self_of_dvd hp (Nat.gcd p a) (Nat.gcd_dvd_left p a)",
+    "rcases hg with h1 | hpg",
+    "· exact h1"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong divisor fact",
+   "steps": [
+    "have hg := Nat.Prime.eq_one_or_self_of_dvd hp (Nat.gcd p a) (Nat.gcd_dvd_left p a)",
+    "rcases hg with h1 | hpg",
+    "· exact h1",
+    "· exfalso\n  apply ha\n  rw [← hpg]\n  exact Nat.gcd_dvd_left p a"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "packaged coprime iff",
+   "steps": [
+    "exact (Nat.Prime.coprime_iff_not_dvd hp).mpr ha"
+   ],
+   "expect": "error",
+   "rejects": "Nat.Prime.coprime_iff_not_dvd"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact primeOrCoprime p a hp ha"
+   ],
+   "expect": "error",
+   "rejects": "primeOrCoprime"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "world": "Euclid",
+ "level": 6,
+ "statement": "NTGame.primeFactor",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "have hex : ∃ d, 2 ≤ d ∧ d ∣ n := ⟨n, hn, 1, by ring⟩",
+    "obtain ⟨hd2, hdn⟩ := Nat.find_spec hex",
+    "refine ⟨Nat.find hex, ?_, hdn⟩",
+    "rw [Nat.prime_def_lt']",
+    "refine ⟨hd2, ?_⟩",
+    "intro m hm2 hmd hmdvd",
+    "have hle : Nat.find hex ≤ m := Nat.find_min' hex ⟨hm2, chainDivisor m (Nat.find hex) n hmdvd hdn⟩",
+    "omega"
+   ]
+  },
+  {
+   "name": "constructor and omega witness",
+   "steps": [
+    "have hex : ∃ d, 2 ≤ d ∧ d ∣ n := ⟨n, by omega, 1, by omega⟩",
+    "refine ⟨Nat.find hex, ?_, (Nat.find_spec hex).2⟩",
+    "rw [Nat.prime_def_lt']",
+    "constructor",
+    "· exact (Nat.find_spec hex).1",
+    "· intro m hm2 hmd hmdvd\n  have hle := Nat.find_min' hex ⟨hm2, chainDivisor m (Nat.find hex) n hmdvd (Nat.find_spec hex).2⟩\n  omega"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "primality left open",
+   "steps": [
+    "have hex : ∃ d, 2 ≤ d ∧ d ∣ n := ⟨n, hn, 1, by ring⟩",
+    "obtain ⟨hd2, hdn⟩ := Nat.find_spec hex",
+    "refine ⟨Nat.find hex, ?_, hdn⟩"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "n itself need not be prime",
+   "steps": [
+    "exact ⟨n, ?_, 1, by ring⟩"
+   ],
+   "expect": "incomplete"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "minFac",
+   "steps": [
+    "exact ⟨Nat.minFac n, Nat.minFac_prime (by omega), Nat.minFac_dvd n⟩"
+   ],
+   "expect": "error",
+   "rejects": "Nat.minFac_prime"
+  },
+  {
+   "name": "Mathlib exists_prime_and_dvd",
+   "steps": [
+    "exact Nat.exists_prime_and_dvd (by omega)"
+   ],
+   "expect": "error",
+   "rejects": "Nat.exists_prime_and_dvd"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact primeFactor n hn"
+   ],
+   "expect": "error",
+   "rejects": "primeFactor"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "world": "Clock",
+  "level": 1,
+  "statement": "NTGame.sameClock",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "rw [zmod_intCast_eq_iff_modEq]",
+        "exact int_modEq_iff_dvd a b m"
+      ]
+    },
+    {
+      "name": "alternate chained rw",
+      "steps": [
+        "rw [zmod_intCast_eq_iff_modEq, int_modEq_iff_dvd]"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact ⟨fun h => (int_modEq_iff_dvd a b m).mp ((zmod_intCast_eq_iff_modEq a b m).mp h), fun h => (zmod_intCast_eq_iff_modEq a b m).mpr ((int_modEq_iff_dvd a b m).mpr h)⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "rw [zmod_intCast_eq_iff_modEq]"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "rfl"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "direct mathlib shortcut",
+      "steps": [
+        "exact ZMod.intCast_eq_intCast_iff_dvd_sub a b m"
+      ],
+      "expect": "error",
+      "rejects": "ZMod.intCast_eq_intCast_iff_dvd_sub"
+    }
+  ]
+}

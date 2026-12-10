@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="560" viewBox="0 0 700 560" role="img" aria-labelledby="t d">
+<title id="t">Thue’s box for p = 13 and r = 5: sixteen points, thirteen keys, one collision</title>
+<desc id="d">A 4 by 4 grid of points (i, j) with 0 ≤ i, j ≤ 3, since the square root of 13 rounds down to 3. Each cell shows the key i − 5·j modulo 13. There are 16 cells but only 13 possible keys, so two cells share a key: (3, 0) and (0, 2) both have key 3 (marked with thick dashed borders and joined by an arrow). Their difference (3, −2) satisfies 3² + 2² = 13.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="276" y="40" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">Box 3 = {0,1,2,3} × {0,1,2,3},  key(i, j) = i − 5·j  (mod 13)</text>
+<rect x="120" y="314" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="159" y="362" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">0</text>
+<text x="126" y="330" font-family="sans-serif" font-size="12" fill="#555555">(0,0)</text>
+<rect x="198" y="314" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="237" y="362" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">1</text>
+<text x="204" y="330" font-family="sans-serif" font-size="12" fill="#555555">(1,0)</text>
+<rect x="276" y="314" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="315" y="362" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">2</text>
+<text x="282" y="330" font-family="sans-serif" font-size="12" fill="#555555">(2,0)</text>
+<rect x="354" y="314" width="78" height="78" fill="#e6e6e6" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="393" y="362" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="360" y="330" font-family="sans-serif" font-size="12" fill="#555555">(3,0)</text>
+<rect x="120" y="236" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="159" y="284" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">8</text>
+<text x="126" y="252" font-family="sans-serif" font-size="12" fill="#555555">(0,1)</text>
+<rect x="198" y="236" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="237" y="284" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">9</text>
+<text x="204" y="252" font-family="sans-serif" font-size="12" fill="#555555">(1,1)</text>
+<rect x="276" y="236" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="315" y="284" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">10</text>
+<text x="282" y="252" font-family="sans-serif" font-size="12" fill="#555555">(2,1)</text>
+<rect x="354" y="236" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="393" y="284" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">11</text>
+<text x="360" y="252" font-family="sans-serif" font-size="12" fill="#555555">(3,1)</text>
+<rect x="120" y="158" width="78" height="78" fill="#e6e6e6" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="159" y="206" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="126" y="174" font-family="sans-serif" font-size="12" fill="#555555">(0,2)</text>
+<rect x="198" y="158" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="237" y="206" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">4</text>
+<text x="204" y="174" font-family="sans-serif" font-size="12" fill="#555555">(1,2)</text>
+<rect x="276" y="158" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="315" y="206" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">5</text>
+<text x="282" y="174" font-family="sans-serif" font-size="12" fill="#555555">(2,2)</text>
+<rect x="354" y="158" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="393" y="206" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">6</text>
+<text x="360" y="174" font-family="sans-serif" font-size="12" fill="#555555">(3,2)</text>
+<rect x="120" y="80" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="159" y="128" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">11</text>
+<text x="126" y="96" font-family="sans-serif" font-size="12" fill="#555555">(0,3)</text>
+<rect x="198" y="80" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="237" y="128" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">12</text>
+<text x="204" y="96" font-family="sans-serif" font-size="12" fill="#555555">(1,3)</text>
+<rect x="276" y="80" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="315" y="128" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">0</text>
+<text x="282" y="96" font-family="sans-serif" font-size="12" fill="#555555">(2,3)</text>
+<rect x="354" y="80" width="78" height="78" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="393" y="128" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="normal" fill="#1a1a1a">1</text>
+<text x="360" y="96" font-family="sans-serif" font-size="12" fill="#555555">(3,3)</text>
+<text x="159" y="420" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1a1a1a">i = 0</text>
+<text x="237" y="420" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1a1a1a">i = 1</text>
+<text x="315" y="420" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1a1a1a">i = 2</text>
+<text x="393" y="420" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1a1a1a">i = 3</text>
+<text x="106" y="359" text-anchor="end" font-family="sans-serif" font-size="18" fill="#1a1a1a">j = 0</text>
+<text x="106" y="281" text-anchor="end" font-family="sans-serif" font-size="18" fill="#1a1a1a">j = 1</text>
+<text x="106" y="203" text-anchor="end" font-family="sans-serif" font-size="18" fill="#1a1a1a">j = 2</text>
+<text x="106" y="125" text-anchor="end" font-family="sans-serif" font-size="18" fill="#1a1a1a">j = 3</text>
+<line x1="197.3" y1="222.5" x2="341.4" y2="318.6" stroke="#1a1a1a" stroke-width="2.5"/><polygon points="354.7,327.5 337.5,324.4 345.3,312.8" fill="#1a1a1a"/>
+<text x="40" y="462" font-family="sans-serif" font-size="18" fill="#1a1a1a">16 points but only 13 keys: (3, 0) and (0, 2) both have key 3.</text>
+<text x="40" y="490" font-family="sans-serif" font-size="18" fill="#1a1a1a">Difference (3 − 0, 0 − 2) = (3, −2):  3 ≡ 5·(−2) (mod 13)  and  3² + 2² = 13.</text>
+<text x="40" y="518" font-family="sans-serif" font-size="15" fill="#444444">r = 5 is a square root of −1 on the 13-hour clock (5² = 25 ≡ −1).</text>
+</svg>

@@ -1,0 +1,6 @@
+tag=ntgame:ea-2026-12-08-r4
+image_id=sha256:fcce868c77023b562816e9c13d27232360bf4ffe31c136c67ef684ad6d84e079
+git=b0b12816a32befe0879f4e6e019d46305e94812f
+built=2026-12-08T00:57:32Z
+levels=62
+worlds=Triples:8,Progressions:6,Lattice:7,FirstSteps:6,Euclid:7,Escape:5,Divisors:7,Cox:8,Clock:8

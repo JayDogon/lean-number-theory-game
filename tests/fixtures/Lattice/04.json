@@ -1,0 +1,78 @@
+{
+  "world": "Lattice",
+  "level": 4,
+  "statement": "NTGame.rootDividesNorm",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "rw [← zmod_intCast_eq_zero_iff_dvd]",
+        "unfold Q",
+        "push_cast",
+        "rw [e]",
+        "calc (r * (b : ZMod p)) ^ 2 + (d : ZMod p) * (b : ZMod p) ^ 2\n    = (r ^ 2 + (d : ZMod p)) * (b : ZMod p) ^ 2 := by ring\n  _ = (-(d : ZMod p) + (d : ZMod p)) * (b : ZMod p) ^ 2 := by rw [h]\n  _ = 0 := by ring"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "apply Iff.mp (zmod_intCast_eq_zero_iff_dvd (Q d a b) p)",
+        "unfold Q",
+        "push_cast",
+        "rw [e]",
+        "have hfac : (r * (b : ZMod p)) ^ 2 + (d : ZMod p) * (b : ZMod p) ^ 2 = (r ^ 2 + (d : ZMod p)) * (b : ZMod p) ^ 2 := by ring",
+        "rw [hfac, h]",
+        "ring"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact Iff.mp (zmod_intCast_eq_zero_iff_dvd (Q d a b) p) (by\n  unfold Q\n  push_cast\n  rw [e]\n  calc (r * (b : ZMod p)) ^ 2 + (d : ZMod p) * (b : ZMod p) ^ 2\n      = (r ^ 2 + (d : ZMod p)) * (b : ZMod p) ^ 2 := by ring\n    _ = (-(d : ZMod p) + (d : ZMod p)) * (b : ZMod p) ^ 2 := by rw [h]\n    _ = 0 := by ring)"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "rw [← zmod_intCast_eq_zero_iff_dvd]",
+        "unfold Q"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (ring without root equation)",
+      "steps": [
+        "rw [← zmod_intCast_eq_zero_iff_dvd]",
+        "unfold Q",
+        "push_cast",
+        "rw [e]",
+        "ring"
+      ],
+      "expect": "incomplete"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "raw Mathlib theorem not unlocked",
+      "steps": [
+        "rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]",
+        "unfold Q",
+        "push_cast",
+        "rw [e]",
+        "calc (r * (b : ZMod p)) ^ 2 + (d : ZMod p) * (b : ZMod p) ^ 2\n    = (r ^ 2 + (d : ZMod p)) * (b : ZMod p) ^ 2 := by ring\n  _ = (-(d : ZMod p) + (d : ZMod p)) * (b : ZMod p) ^ 2 := by rw [h]\n  _ = 0 := by ring"
+      ],
+      "expect": "error",
+      "rejects": "ZMod.intCast_zmod_eq_zero_iff_dvd"
+    },
+    {
+      "name": "own statement rejected",
+      "steps": [
+        "exact rootDividesNorm d a b p r h e"
+      ],
+      "expect": "error",
+      "rejects": "rootDividesNorm"
+    }
+  ]
+}

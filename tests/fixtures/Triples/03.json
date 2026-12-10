@@ -1,0 +1,82 @@
+{
+  "world": "Triples",
+  "level": 3,
+  "statement": "NTGame.splitHalves",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hopp := oppositeLegs x y z h",
+        "obtain ⟨hne, hz⟩ := hopp",
+        "obtain ⟨hsq, hcop⟩ := h",
+        "have hy2 : y % 2 = 0 := by omega",
+        "have hlt : x < z := lt_of_sq_lt_sq x z (by nlinarith)",
+        "let A := (z + x) / 2",
+        "let B := (z - x) / 2",
+        "let c := y / 2",
+        "obtain ⟨hB, hBA, hzAB, hxAB, h2A, h2B⟩ := halves x z ho hz hlt",
+        "have hyc : y = 2 * c := by omega",
+        "have hAB : A * B = c ^ 2 := by\n  have hxB : A = x + B := by omega\n  have hzB : z = x + 2 * B := by omega\n  have h4 : x ^ 2 + 4 * (A * B) = x ^ 2 + 4 * c ^ 2 := by\n    calc x ^ 2 + 4 * (A * B)\n        = x ^ 2 + 4 * ((x + B) * B) := by rw [hxB]\n      _ = (x + 2 * B) ^ 2 := by ring\n      _ = z ^ 2 := by rw [← hzB]\n      _ = x ^ 2 + y ^ 2 := by rw [hsq]\n      _ = x ^ 2 + (2 * c) ^ 2 := by rw [hyc]\n      _ = x ^ 2 + 4 * c ^ 2 := by ring\n  omega",
+        "have hABcop : A.Coprime B := by\n  by_cases hg : Nat.gcd A B = 1\n  · exact hg\n  · exfalso\n    have hpos : 0 < Nat.gcd A B := gcd_pos_of_pos_right A B hB\n    have hgt : 1 < Nat.gcd A B := by omega\n    obtain ⟨p, hp, hpg⟩ := primeFactor (Nat.gcd A B) hgt\n    obtain ⟨hpA, hpB⟩ := (gcdTest p A B).mp hpg\n    have hpAz : (p : ℤ) ∣ (A : ℤ) := (natCast_dvd_natCast_iff p A).mpr hpA\n    have hpBz : (p : ℤ) ∣ (B : ℤ) := (natCast_dvd_natCast_iff p B).mpr hpB\n    have hpxz : (p : ℤ) ∣ (x : ℤ) := by\n      have hxint : (x : ℤ) = 1 * (A : ℤ) + (-1) * (B : ℤ) := by\n        have : A = x + B := by omega\n        have hcast : (A : ℤ) = (x : ℤ) + (B : ℤ) := by rw [this, natCast_add_eq]\n        linarith\n      rw [hxint]\n      exact linearCombo (p : ℤ) (A : ℤ) (B : ℤ) 1 (-1) hpAz hpBz\n    have hpx : p ∣ x := (natCast_dvd_natCast_iff p x).mp hpxz\n    have hpc2 : p ∣ c * c := by\n      have hABdvd : A ∣ A * B := ⟨B, by rfl⟩\n      have hpAB : p ∣ A * B := chainDivisor p A (A * B) hpA hABdvd\n      have hcc : A * B = c * c := by rw [hAB]; ring\n      rw [hcc] at hpAB\n      exact hpAB\n    have hpc : p ∣ c := by\n      rcases euclidProduct p c c hp hpc2 with h1 | h1\n      · exact h1\n      · exact h1\n    have hpy : p ∣ y := by\n      have hcy : c ∣ y := ⟨2, by rw [hyc, Nat.mul_comm]⟩\n      exact chainDivisor p c y hpc hcy\n    have hp1 : p ∣ 1 := by\n      have hpxy : p ∣ Nat.gcd x y := (gcdTest p x y).mpr ⟨hpx, hpy⟩\n      rw [hcop] at hpxy\n      exact hpxy\n    have hp_eq : p = 1 := (natUnit p).mp hp1\n    have hp2 : 2 ≤ p := prime_two_le p hp\n    omega",
+        "exact ⟨A, B, c, hB, hBA, hzAB, hxAB, hyc, hAB, hABcop⟩"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "obtain ⟨par, z_odd⟩ := oppositeLegs x y z h",
+        "obtain ⟨pyth, cop⟩ := h",
+        "have y_even : y % 2 = 0 := by omega",
+        "have x_lt_z : x < z := lt_of_sq_lt_sq x z (by nlinarith)",
+        "let u := (z + x) / 2",
+        "let v := (z - x) / 2",
+        "let w := y / 2",
+        "obtain ⟨v_pos, v_lt_u, z_eq, x_eq, u2, v2⟩ := halves x z ho z_odd x_lt_z",
+        "have y_eq : y = 2 * w := by omega",
+        "have prod_sq : u * v = w ^ 2 := by\n  have h4 : 4 * (u * v) = 4 * w ^ 2 := by\n    have hux : u = x + v := by omega\n    have hzx : z = x + 2 * v := by omega\n    nlinarith [pyth, y_eq, hux, hzx]\n  omega",
+        "have uv_cop : u.Coprime v := by\n  by_cases g1 : Nat.gcd u v = 1\n  · exact g1\n  · exfalso\n    have gpos := gcd_pos_of_pos_right u v v_pos\n    have ggt : 1 < Nat.gcd u v := by omega\n    obtain ⟨q, hq, hqg⟩ := primeFactor (Nat.gcd u v) ggt\n    obtain ⟨qu, qv⟩ := (gcdTest q u v).mp hqg\n    have qz : q ∣ z := by\n      have h1 := (natCast_dvd_natCast_iff q u).mpr qu\n      have h2 := (natCast_dvd_natCast_iff q v).mpr qv\n      have hsum : (z : ℤ) = 1 * (u : ℤ) + 1 * (v : ℤ) := by\n        have hc : (z : ℤ) = (u : ℤ) + (v : ℤ) := by rw [z_eq, natCast_add_eq]\n        linarith\n      have hcomb := linearCombo (q : ℤ) (u : ℤ) (v : ℤ) 1 1 h1 h2\n      rw [← hsum] at hcomb\n      exact (natCast_dvd_natCast_iff q z).mp hcomb\n    have qx : q ∣ x := by\n      have h1 := (natCast_dvd_natCast_iff q u).mpr qu\n      have h2 := (natCast_dvd_natCast_iff q v).mpr qv\n      have hdiff : (x : ℤ) = 1 * (u : ℤ) + (-1) * (v : ℤ) := by\n        have : u = x + v := by omega\n        have hc : (u : ℤ) = (x : ℤ) + (v : ℤ) := by rw [this, natCast_add_eq]\n        linarith\n      have hcomb := linearCombo (q : ℤ) (u : ℤ) (v : ℤ) 1 (-1) h1 h2\n      rw [← hdiff] at hcomb\n      exact (natCast_dvd_natCast_iff q x).mp hcomb\n    have qy2 : q ∣ y * y := by\n      have h1 := (natCast_dvd_natCast_iff q z).mpr qz\n      have h2 := (natCast_dvd_natCast_iff q x).mpr qx\n      have qz2 : (q : ℤ) ∣ ((z ^ 2 : ℕ) : ℤ) := (natCast_dvd_natCast_iff q (z ^ 2)).mpr (chainDivisor q z (z ^ 2) qz ⟨z, by ring⟩)\n      have qx2 : (q : ℤ) ∣ ((x ^ 2 : ℕ) : ℤ) := (natCast_dvd_natCast_iff q (x ^ 2)).mpr (chainDivisor q x (x ^ 2) qx ⟨x, by ring⟩)\n      have hyz : ((y ^ 2 : ℕ) : ℤ) = 1 * ((z ^ 2 : ℕ) : ℤ) + (-1) * ((x ^ 2 : ℕ) : ℤ) := by\n        have hc : ((z ^ 2 : ℕ) : ℤ) = ((x ^ 2 : ℕ) : ℤ) + ((y ^ 2 : ℕ) : ℤ) := by rw [← pyth, natCast_add_eq]\n        linarith\n      have hcomb := linearCombo (q : ℤ) ((z ^ 2 : ℕ) : ℤ) ((x ^ 2 : ℕ) : ℤ) 1 (-1) qz2 qx2\n      rw [← hyz] at hcomb\n      have h' : q ∣ y ^ 2 := (natCast_dvd_natCast_iff q (y ^ 2)).mp hcomb\n      have hyy : y ^ 2 = y * y := by ring\n      rw [hyy] at h'\n      exact h'\n    have qy : q ∣ y := by\n      rcases euclidProduct q y y hq qy2 with h1 | h1\n      · exact h1\n      · exact h1\n    have q1 : q ∣ 1 := by\n      have qxy : q ∣ Nat.gcd x y := (gcdTest q x y).mpr ⟨qx, qy⟩\n      rw [cop] at qxy\n      exact qxy\n    have qe : q = 1 := (natUnit q).mp q1\n    have q2 := prime_two_le q hq\n    omega",
+        "exact ⟨u, v, w, v_pos, v_lt_u, z_eq, x_eq, y_eq, prod_sq, uv_cop⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": ["use (z + x) / 2, (z - x) / 2, y / 2"],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": ["use x, y, z", "omega"],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "direct Mathlib prime-mul theorem (Nat.Prime.dvd_mul)",
+      "steps": [
+        "have hopp := oppositeLegs x y z h",
+        "obtain ⟨hne, hz⟩ := hopp",
+        "obtain ⟨hsq, hcop⟩ := h",
+        "have hy2 : y % 2 = 0 := by omega",
+        "have hlt : x < z := lt_of_sq_lt_sq x z (by nlinarith)",
+        "let A := (z + x) / 2",
+        "let B := (z - x) / 2",
+        "let c := y / 2",
+        "obtain ⟨hB, hBA, hzAB, hxAB, h2A, h2B⟩ := halves x z ho hz hlt",
+        "have hyc : y = 2 * c := by omega",
+        "have hAB : A * B = c ^ 2 := by\n  have hxB : A = x + B := by omega\n  have hzB : z = x + 2 * B := by omega\n  nlinarith [hsq, hyc, hxB, hzB]",
+        "have hABcop : A.Coprime B := by\n  by_cases hg : Nat.gcd A B = 1\n  · exact hg\n  · exfalso\n    have hpos := gcd_pos_of_pos_right A B hB\n    have hgt : 1 < Nat.gcd A B := by omega\n    obtain ⟨p, hp, hpg⟩ := primeFactor (Nat.gcd A B) hgt\n    obtain ⟨hpA, hpB⟩ := (gcdTest p A B).mp hpg\n    have hpx : p ∣ x := by\n      have hpAz := (natCast_dvd_natCast_iff p A).mpr hpA\n      have hpBz := (natCast_dvd_natCast_iff p B).mpr hpB\n      have hxint : (x : ℤ) = 1 * (A : ℤ) + (-1) * (B : ℤ) := by\n        have : A = x + B := by omega\n        have hc : (A : ℤ) = (x : ℤ) + (B : ℤ) := by rw [this, natCast_add_eq]\n        linarith\n      have hcomb := linearCombo (p : ℤ) (A : ℤ) (B : ℤ) 1 (-1) hpAz hpBz\n      rw [← hxint] at hcomb\n      exact (natCast_dvd_natCast_iff p x).mp hcomb\n    have hpc2 : p ∣ c * c := by\n      have hpAB := chainDivisor p A (A * B) hpA ⟨B, by rfl⟩\n      have hcc : A * B = c * c := by rw [hAB]; ring\n      rw [hcc] at hpAB\n      exact hpAB\n    have hpc : p ∣ c := by\n      rcases (Nat.Prime.dvd_mul hp).mp hpc2 with h1 | h1\n      · exact h1\n      · exact h1\n    have hpy : p ∣ y := chainDivisor p c y hpc ⟨2, by rw [hyc, Nat.mul_comm]⟩\n    have hp1 : p ∣ 1 := by\n      have hpxy := (gcdTest p x y).mpr ⟨hpx, hpy⟩\n      rw [hcop] at hpxy\n      exact hpxy\n    have hp_eq := (natUnit p).mp hp1\n    have hp2 := prime_two_le p hp\n    omega",
+        "exact ⟨A, B, c, hB, hBA, hzAB, hxAB, hyc, hAB, hABcop⟩"
+      ],
+      "expect": "error",
+      "rejects": "Nat.Prime.dvd_mul"
+    },
+    {
+      "name": "self recursion",
+      "steps": ["exact NTGame.splitHalves x y z hx hy h ho"],
+      "expect": "error",
+      "rejects": "NTGame.splitHalves"
+    }
+  ]
+}

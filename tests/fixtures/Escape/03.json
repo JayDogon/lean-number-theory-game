@@ -1,0 +1,60 @@
+{
+  "world": "Escape",
+  "level": 3,
+  "statement": "NTGame.factorialEscape",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "by_cases hlt : n < p",
+        "· exact hlt",
+        "· have h2 := Nat.Prime.two_le hp\n  have hpf : p ∣ Nat.factorial n := inFactorial p n (by omega) (by omega)\n  obtain ⟨h3, h4⟩ := avoidOne p (Nat.factorial n) (Nat.factorial n + 1) hp hpf hd\n  exfalso\n  exact h3 rfl"
+      ]
+    },
+    {
+      "name": "projection and absurd-free",
+      "steps": [
+        "by_cases hlt : n < p",
+        "· exact hlt",
+        "· exfalso\n  have h2 := Nat.Prime.two_le hp\n  have hpf := inFactorial p n (by omega) (by omega)\n  exact (avoidOne p (Nat.factorial n) (Nat.factorial n + 1) hp hpf hd).1 rfl"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "forgot the contradiction",
+      "steps": [
+        "by_cases hlt : n < p",
+        "· exact hlt"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong neighbour",
+      "steps": [
+        "by_cases hlt : n < p",
+        "· exact hlt",
+        "· have h2 := Nat.Prime.two_le hp\n  have hpf : p ∣ Nat.factorial n := inFactorial p n (by omega) (by omega)\n  obtain ⟨h3, h4⟩ := avoidOne p (Nat.factorial n) (Nat.factorial n + 1) hp hpf hd\n  exfalso\n  exact h4 rfl"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "own statement",
+      "steps": [
+        "exact factorialEscape n p hp hd"
+      ],
+      "expect": "error",
+      "rejects": "factorialEscape"
+    }
+  ],
+  "barriers": [
+    {
+      "name": "Nat.Prime.dvd_factorial",
+      "steps": [
+        "by_contra hnp\nexact hp.one_lt.ne' (Nat.dvd_one.mp ((Nat.dvd_add_right ((Nat.Prime.dvd_factorial hp).mpr (by omega))).mp hd))"
+      ]
+    }
+  ]
+}

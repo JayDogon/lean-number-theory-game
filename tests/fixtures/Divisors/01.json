@@ -1,0 +1,17 @@
+{
+ "world": "Divisors", "level": 1, "statement": "NTGame.unpackDivisor",
+ "positive": [
+  {"name": "reference", "steps": ["obtain ⟨t, ht⟩ := h", "use t", "rw [Nat.mul_comm]", "exact ht"]},
+  {"name": "rewrite the hypothesis", "steps": ["obtain ⟨t, ht⟩ := h", "use t", "rw [Nat.mul_comm] at ht", "exact ht"]},
+  {"name": "rcases and anonymous constructor", "steps": ["rcases h with ⟨t, ht⟩", "exact ⟨t, by rw [Nat.mul_comm]; exact ht⟩"]}
+ ],
+ "negative": [
+  {"name": "witness without proof", "steps": ["obtain ⟨t, ht⟩ := h", "use t"], "expect": "incomplete"},
+  {"name": "wrong orientation", "steps": ["obtain ⟨t, ht⟩ := h", "use t", "exact ht"], "expect": "error"},
+  {"name": "wrong witness", "steps": ["obtain ⟨t, ht⟩ := h", "use a", "rw [Nat.mul_comm]", "exact ht"], "expect": "error"}
+ ],
+ "spoilers": [
+  {"name": "own statement", "steps": ["exact unpackDivisor a b h"], "expect": "error", "rejects": "unpackDivisor"},
+  {"name": "simp", "steps": ["obtain ⟨t, ht⟩ := h", "exact ⟨t, by simp [ht, Nat.mul_comm]⟩"], "expect": "error", "rejects": "simp"}
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "world": "FirstSteps",
+ "level": 3,
+ "statement": "NTGame.openArrow",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "intro h",
+    "exact h"
+   ]
+  },
+  {
+   "name": "renamed hypothesis",
+   "steps": [
+    "intro hp",
+    "exact hp"
+   ]
+  },
+  {
+   "name": "term proof",
+   "steps": [
+    "exact fun h => h"
+   ]
+  },
+  {
+   "name": "term proof: identity function",
+   "steps": [
+    "exact fun h => h"
+   ]
+  },
+  {
+   "name": "term proof: id",
+   "steps": [
+    "exact id"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "unfinished after intro",
+   "steps": [
+    "intro h"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "exact before intro",
+   "steps": [
+    "exact h"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "own statement",
+   "steps": [
+    "exact openArrow P"
+   ],
+   "expect": "error",
+   "rejects": "openArrow"
+  }
+ ],
+ "barriers": [
+  {
+   "name": "tauto is not imported (Mathlib.Tactic.Tauto absent from this world)",
+   "steps": [
+    "tauto"
+   ]
+  }
+ ]
+}

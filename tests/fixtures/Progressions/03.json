@@ -1,0 +1,65 @@
+{
+  "world": "Progressions",
+  "level": 3,
+  "statement": "NTGame.newMinusFactor",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n",
+        "have hq4 : 4 ≤ q := by rcases hq with rfl | rfl <;> omega",
+        "have hge4 : 4 * 1 ≤ q * Nat.factorial n := Nat.mul_le_mul hq4 hfacpos",
+        "have hsucc : (q * Nat.factorial n - 1) + 1 = q * Nat.factorial n := by omega",
+        "by_contra hle",
+        "have hp2 : 2 ≤ p := hp.two_le",
+        "have hpfac : p ∣ Nat.factorial n := inFactorial p n (by omega) (by omega)",
+        "have hpqfac : p ∣ q * Nat.factorial n :=\n  chainDivisor p (Nat.factorial n) (q * Nat.factorial n) hpfac ⟨q, by rw [Nat.mul_comm]⟩",
+        "have havoid := avoidOne p (q * Nat.factorial n - 1) (q * Nat.factorial n) hp hd hpqfac",
+        "exact havoid.1 (by omega)"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "have hf : 0 < Nat.factorial n := Nat.factorial_pos n",
+        "have h4q : 4 ≤ q := by rcases hq with rfl | rfl <;> omega",
+        "have hprod : 4 * 1 ≤ q * Nat.factorial n := Nat.mul_le_mul h4q hf",
+        "have hadd : (q * Nat.factorial n - 1) + 1 = q * Nat.factorial n := by omega",
+        "by_contra hnot",
+        "have h2p : 2 ≤ p := hp.two_le",
+        "have hd1 : p ∣ Nat.factorial n := inFactorial p n (by omega) (by omega)",
+        "have hd2 : p ∣ q * Nat.factorial n :=\n  chainDivisor p (Nat.factorial n) (q * Nat.factorial n) hd1 ⟨q, by ring⟩",
+        "have hcons := avoidOne p (q * Nat.factorial n - 1) (q * Nat.factorial n) hp hd hd2",
+        "exact hcons.1 (by omega)"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n",
+        "by_contra hle"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (unguarded omega)",
+      "steps": [
+        "omega"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "Nat.dvd_factorial refused by inventory (script does not prove the level)",
+      "steps": [
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n",
+        "by_contra hle",
+        "have hp2 : 2 ≤ p := hp.two_le",
+        "have hpfac : p ∣ Nat.factorial n := Nat.dvd_factorial (by omega) (by omega)"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": []
+}

@@ -1,0 +1,59 @@
+{
+  "world": "Progressions",
+  "level": 4,
+  "statement": "NTGame.threeFour",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "intro n",
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n",
+        "have hmod : (4 * Nat.factorial n - 1) % 4 = 4 - 1 := by omega",
+        "obtain ⟨p, hp, hpdvd, hpmod⟩ := minusFactor 4 (4 * Nat.factorial n - 1) (by left; rfl) hmod",
+        "have hlt : n < p := newMinusFactor 4 n p (by left; rfl) hp hpdvd",
+        "exact ⟨p, hlt, hp, hpmod⟩"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "intro bound",
+        "have hpos : 0 < Nat.factorial bound := Nat.factorial_pos bound",
+        "have hrem : (4 * Nat.factorial bound - 1) % 4 = 4 - 1 := by omega",
+        "obtain ⟨q, hqprime, hqdvd, hqmod⟩ := minusFactor 4 (4 * Nat.factorial bound - 1) (Or.inl rfl) hrem",
+        "refine ⟨q, ?_, hqprime, hqmod⟩",
+        "exact newMinusFactor 4 bound q (Or.inl rfl) hqprime hqdvd"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "intro n",
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (arbitrary primeFactor of 4*n! - 1 without minusFactor)",
+      "steps": [
+        "intro n",
+        "have hfacpos : 0 < Nat.factorial n := Nat.factorial_pos n",
+        "obtain ⟨p, hp, hpdvd⟩ := primeFactor (4 * Nat.factorial n - 1) (by omega)",
+        "exact ⟨p, newMinusFactor 4 n p (by left; rfl) hp hpdvd, hp, by omega⟩"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [],
+  "barriers": [
+    {
+      "name": "packaged Dirichlet AP theorem Nat.forall_exists_prime_gt_and_modEq",
+      "steps": [
+        "intro n",
+        "have := Nat.forall_exists_prime_gt_and_modEq"
+      ]
+    }
+  ]
+}

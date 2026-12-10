@@ -1,0 +1,68 @@
+{
+  "world": "Triples",
+  "level": 4,
+  "statement": "NTGame.splitSquare",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hAeven : ∀ ℓ, A.factorization ℓ % 2 = 0 := by\n  intro ℓ\n  have hs := factorization_mul_eq_sq A B c hA hB e ℓ\n  rcases factorization_coprime A B h ℓ with h0 | h0\n  · omega\n  · omega",
+        "have hBeven : ∀ ℓ, B.factorization ℓ % 2 = 0 := by\n  intro ℓ\n  have hs := factorization_mul_eq_sq A B c hA hB e ℓ\n  rcases factorization_coprime A B h ℓ with h0 | h0\n  · omega\n  · omega",
+        "obtain ⟨m, hm⟩ := sq_of_even_factorization A hA hAeven",
+        "obtain ⟨k, hk⟩ := sq_of_even_factorization B hB hBeven",
+        "exact ⟨m, k, hm, hk⟩"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "have both : ∀ q, A.factorization q % 2 = 0 ∧ B.factorization q % 2 = 0 := by\n  intro q\n  have sum_eq := factorization_mul_eq_sq A B c hA hB e q\n  rcases factorization_coprime A B h q with zA | zB\n  · constructor\n    · omega\n    · omega\n  · constructor\n    · omega\n    · omega",
+        "obtain ⟨u, hu⟩ := sq_of_even_factorization A hA (fun q => (both q).1)",
+        "obtain ⟨v, hv⟩ := sq_of_even_factorization B hB (fun q => (both q).2)",
+        "exact ⟨u, v, hu, hv⟩"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "obtain ⟨m, hm⟩ := sq_of_even_factorization A hA (fun ℓ => by\n  have hs := factorization_mul_eq_sq A B c hA hB e ℓ\n  rcases factorization_coprime A B h ℓ with h0 | h0\n  · omega\n  · omega)",
+        "obtain ⟨k, hk⟩ := sq_of_even_factorization B hB (fun ℓ => by\n  have hs := factorization_mul_eq_sq A B c hA hB e ℓ\n  rcases factorization_coprime A B h ℓ with h0 | h0\n  · omega\n  · omega)",
+        "exact ⟨m, k, hm, hk⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "have hAeven : ∀ ℓ, A.factorization ℓ % 2 = 0 := by\n  intro ℓ\n  have hs := factorization_mul_eq_sq A B c hA hB e ℓ\n  rcases factorization_coprime A B h ℓ with h0 | h0\n  · omega\n  · omega"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": ["exact ⟨c, 1, by omega, by omega⟩"],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "solver on open task (simp)",
+      "steps": [
+        "have hAeven : ∀ ℓ, A.factorization ℓ % 2 = 0 := by\n  intro ℓ\n  have hs := factorization_mul_eq_sq A B c hA hB e ℓ\n  rcases factorization_coprime A B h ℓ with h0 | h0\n  · simp [h0]\n  · rw [h0] at hs; omega",
+        "have hBeven : ∀ ℓ, B.factorization ℓ % 2 = 0 := by\n  intro ℓ\n  have hs := factorization_mul_eq_sq A B c hA hB e ℓ\n  rcases factorization_coprime A B h ℓ with h0 | h0\n  · rw [h0] at hs; omega\n  · simp [h0]",
+        "obtain ⟨m, hm⟩ := sq_of_even_factorization A hA hAeven",
+        "obtain ⟨k, hk⟩ := sq_of_even_factorization B hB hBeven",
+        "exact ⟨m, k, hm, hk⟩"
+      ],
+      "expect": "error",
+      "rejects": "simp"
+    },
+    {
+      "name": "self recursion",
+      "steps": ["exact NTGame.splitSquare A B c hA hB h e"],
+      "expect": "error",
+      "rejects": "NTGame.splitSquare"
+    }
+  ]
+}

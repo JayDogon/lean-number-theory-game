@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">Halves of z + x and z − x for the triple (3, 4, 5)</title>
+<desc id="d">Two bars drawn to scale. The top bar has length z = 5 and is split into A = 4 and B = 1, so z = A + B. The bottom bar has length x = 3 and equals A − B = 4 − 1. The product A·B = 4·1 = 4 is the square of c = y/2 = 2, so A = 4 = 2² and B = 1 = 1² are themselves squares.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="60" y="60" width="280" height="44" fill="#ffffff" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="200.0" y="89" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">A = 4</text>
+<rect x="340" y="60" width="70" height="44" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="375.0" y="89" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#ffffff">B = 1</text>
+<text x="60" y="44" font-family="sans-serif" font-size="18" fill="#1a1a1a">z = 5 = A + B   (A = (z + x)/2 = 4,  B = (z − x)/2 = 1)</text>
+<rect x="60" y="150" width="210" height="44" fill="#d9d9d9" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="165.0" y="179" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">x = 3</text>
+<text x="60" y="134" font-family="sans-serif" font-size="18" fill="#1a1a1a">x = 3 = A − B   (the odd leg)</text>
+<line x1="60" y1="206" x2="60" y2="216" stroke="#1a1a1a" stroke-width="2"/>
+<text x="60" y="236" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#444444">0</text>
+<line x1="130" y1="206" x2="130" y2="216" stroke="#1a1a1a" stroke-width="2"/>
+<text x="130" y="236" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#444444">1</text>
+<line x1="200" y1="206" x2="200" y2="216" stroke="#1a1a1a" stroke-width="2"/>
+<text x="200" y="236" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#444444">2</text>
+<line x1="270" y1="206" x2="270" y2="216" stroke="#1a1a1a" stroke-width="2"/>
+<text x="270" y="236" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#444444">3</text>
+<line x1="340" y1="206" x2="340" y2="216" stroke="#1a1a1a" stroke-width="2"/>
+<text x="340" y="236" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#444444">4</text>
+<line x1="410" y1="206" x2="410" y2="216" stroke="#1a1a1a" stroke-width="2"/>
+<text x="410" y="236" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#444444">5</text>
+<line x1="60" y1="211" x2="410" y2="211" stroke="#1a1a1a" stroke-width="2"/>
+<text x="60" y="275" font-family="sans-serif" font-size="18" fill="#1a1a1a">A·B = 4·1 = 4 = c²  with  c = y/2 = 2,  and A, B coprime.</text>
+<text x="60" y="305" font-family="sans-serif" font-size="18" fill="#1a1a1a">So A = 2² and B = 1² are squares, and (3, 4, 5) = (2² − 1², 2·2·1, 2² + 1²).</text>
+</svg>

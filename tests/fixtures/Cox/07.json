@@ -1,0 +1,66 @@
+{
+  "world": "Cox",
+  "level": 7,
+  "statement": "NTGame.threeFromRoot",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm4, hQ⟩ := smallMultiple p hp 3 (by omega) h",
+        "by_cases hm1 : m = 1",
+        "· exact ⟨a, b, by rw [hQ, hm1]; ring⟩",
+        "· have hm23 : m = 2 ∨ m = 3 := by omega\n  have hodd : p % 2 = 1 := prime_odd_of_ne_two p hp hp2\n  have hodd_z : (p : ℤ) % 2 = 1 := by omega\n  exact removeThreeNorm (p : ℤ) a b m hodd_z hm23 hQ"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "obtain ⟨u, v, k, hk0, hk4, eqQ⟩ := smallMultiple p hp 3 (by omega) h",
+        "have op := prime_odd_of_ne_two p hp hp2",
+        "by_cases k1 : k = 1",
+        "· refine ⟨u, v, ?_⟩\n  rw [eqQ, k1]\n  ring",
+        "· exact removeThreeNorm (p : ℤ) u v k (by omega) (by omega) eqQ"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm4, hQ⟩ := smallMultiple p hp 3 (by omega) h",
+        "by_cases hm1 : m = 1",
+        "· exact ⟨a, b, by rw [hQ, hm1]; ring⟩",
+        "· exact removeThreeNorm (p : ℤ) a b m (by have := prime_odd_of_ne_two p hp hp2; omega) (by omega) hQ"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": ["obtain ⟨a, b, m, hm0, hm4, hQ⟩ := smallMultiple p hp 3 (by omega) h"],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": ["exact ⟨0, 1, by unfold Q; omega⟩"],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "solver on open task (simp)",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm4, hQ⟩ := smallMultiple p hp 3 (by omega) h",
+        "by_cases hm1 : m = 1",
+        "· exact ⟨a, b, by simp [hQ, hm1]⟩",
+        "· exact removeThreeNorm (p : ℤ) a b m (by have := prime_odd_of_ne_two p hp hp2; omega) (by omega) hQ"
+      ],
+      "expect": "error",
+      "rejects": "simp"
+    },
+    {
+      "name": "self recursion",
+      "steps": ["exact NTGame.threeFromRoot p hp hp2 h"],
+      "expect": "error",
+      "rejects": "NTGame.threeFromRoot"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+ "world": "Divisors",
+ "level": 4,
+ "statement": "NTGame.natUnit",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "constructor",
+    "· intro h\n  obtain ⟨k, hk⟩ := h\n  exact Nat.eq_one_of_mul_eq_one_right hk.symm",
+    "· intro hu\n  use 1\n  rw [hu]"
+   ]
+  },
+  {
+   "name": "fully qualified Eq.symm",
+   "steps": [
+    "constructor",
+    "· intro h\n  obtain ⟨k, hk⟩ := h\n  exact Nat.eq_one_of_mul_eq_one_right (Eq.symm hk)",
+    "· intro hu\n  use 1\n  rw [hu]"
+   ]
+  },
+  {
+   "name": "named have via symm",
+   "steps": [
+    "constructor",
+    "· intro h\n  obtain ⟨k, hk⟩ := h\n  have h1 : u * k = 1 := hk.symm\n  exact Nat.eq_one_of_mul_eq_one_right h1",
+    "· intro hu\n  use 1\n  rw [hu]"
+   ]
+  },
+  {
+   "name": "named have via rw (previous reference)",
+   "steps": [
+    "constructor",
+    "· intro h\n  obtain ⟨k, hk⟩ := h\n  have h1 : u * k = 1 := by rw [hk]\n  exact Nat.eq_one_of_mul_eq_one_right h1",
+    "· intro hu\n  use 1\n  rw [hu]"
+   ]
+  },
+  {
+   "name": "renamed hypotheses / alternate route",
+   "steps": [
+    "constructor",
+    "· intro hdvd\n  rcases hdvd with ⟨m, hm⟩\n  have hprod : u * m = 1 := by rw [hm]\n  apply Nat.eq_one_of_mul_eq_one_right\n  exact hprod",
+    "· intro h1\n  rw [h1]"
+   ]
+  },
+  {
+   "name": "term proof",
+   "steps": [
+    "exact ⟨fun ⟨k, hk⟩ => Nat.eq_one_of_mul_eq_one_right hk.symm, fun hu => ⟨1, by rw [hu]⟩⟩"
+   ]
+  },
+  {
+   "name": "term proof (inline rw)",
+   "steps": [
+    "exact ⟨fun ⟨k, hk⟩ => Nat.eq_one_of_mul_eq_one_right (by rw [hk]), fun hu => ⟨1, by rw [hu]⟩⟩"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "unfinished",
+   "steps": [
+    "constructor",
+    "· intro h\n  exact ?_"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong move",
+   "steps": [
+    "constructor",
+    "· intro h\n  exact h"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "qualified shortcut",
+   "steps": [
+    "exact Nat.dvd_one"
+   ],
+   "expect": "error",
+   "rejects": "Nat.dvd_one"
+  },
+  {
+   "name": "solver on open task",
+   "steps": [
+    "simp"
+   ],
+   "expect": "error",
+   "rejects": "simp"
+  },
+  {
+   "name": "Nat.dvd_one projections (dot notation)",
+   "steps": [
+    "exact ⟨Nat.dvd_one.mp, Nat.dvd_one.mpr⟩"
+   ],
+   "expect": "error",
+   "rejects": "Nat.dvd_one",
+   "engine": "adapter"
+  }
+ ]
+}

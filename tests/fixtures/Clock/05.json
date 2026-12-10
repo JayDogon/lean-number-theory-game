@@ -1,0 +1,62 @@
+{
+  "world": "Clock",
+  "level": 5,
+  "statement": "NTGame.onlySigns",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "have hfac : (z - 1) * (z + 1) = 0 := by\n  calc (z - 1) * (z + 1) = z ^ 2 - 1 := by ring\n    _ = 1 - 1 := by rw [h]\n    _ = 0 := by ring",
+        "rcases mul_eq_zero.mp hfac with h1 | h2",
+        "· left\n  exact sub_eq_zero.mp h1",
+        "· right\n  exact eq_neg_of_add_eq_zero_left h2"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "have hprod : (z - 1) * (z + 1) = 0 := by\n  have h1 : (z - 1) * (z + 1) = z ^ 2 - 1 := by ring\n  rw [h1, h]\n  ring",
+        "rcases mul_eq_zero.mp hprod with ha | hb",
+        "· left\n  exact sub_eq_zero.mp ha",
+        "· right\n  exact eq_neg_of_add_eq_zero_left hb"
+      ]
+    },
+    {
+      "name": "term-assisted branch",
+      "steps": [
+        "have hfac : (z - 1) * (z + 1) = 0 := by\n  calc (z - 1) * (z + 1) = z ^ 2 - 1 := by ring\n    _ = 1 - 1 := by rw [h]\n    _ = 0 := by ring",
+        "rcases mul_eq_zero.mp hfac with h1 | h2",
+        "· exact Or.inl (sub_eq_zero.mp h1)",
+        "· exact Or.inr (eq_neg_of_add_eq_zero_left h2)"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "have hfac : (z - 1) * (z + 1) = 0 := by\n  calc (z - 1) * (z + 1) = z ^ 2 - 1 := by ring\n    _ = 1 - 1 := by rw [h]\n    _ = 0 := by ring"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "left",
+        "rfl"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "packaged sq_eq_one_iff via rw",
+      "steps": [
+        "rw [sq_eq_one_iff] at h",
+        "exact h"
+      ],
+      "expect": "error",
+      "rejects": "sq_eq_one_iff"
+    }
+  ]
+}

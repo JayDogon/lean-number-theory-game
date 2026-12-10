@@ -1,0 +1,67 @@
+{
+  "world": "Lattice",
+  "level": 1,
+  "statement": "NTGame.primeBetweenSquares",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "constructor",
+        "· have hle : (Nat.sqrt p) ^ 2 ≤ p := nat_sqrt_sq_le p\n  by_cases heq : (Nat.sqrt p) ^ 2 = p\n  · exfalso\n    have hdvd : Nat.sqrt p ∣ p := ⟨Nat.sqrt p, by\n      calc p = (Nat.sqrt p) ^ 2 := by rw [heq]\n        _ = Nat.sqrt p * Nat.sqrt p := by ring⟩\n    have h1lt : 1 < p := prime_one_lt p hp\n    have hlt : Nat.sqrt p < p := nat_sqrt_lt_self p h1lt\n    rcases prime_dvd_eq_one_or_self p (Nat.sqrt p) hp hdvd with h1 | hp'\n    · rw [h1] at heq\n      omega\n    · omega\n  · omega",
+        "· exact nat_lt_succ_sqrt_sq p"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "constructor",
+        "· let s := Nat.sqrt p\n  change s ^ 2 < p\n  have hbound : s ^ 2 ≤ p := nat_sqrt_sq_le p\n  by_cases hs : s ^ 2 = p\n  · exfalso\n    have hdiv : s ∣ p := ⟨s, by rw [← hs]; ring⟩\n    have hlt_s : s < p := nat_sqrt_lt_self p (prime_one_lt p hp)\n    rcases prime_dvd_eq_one_or_self p s hp hdiv with hone | hself\n    · rw [hone] at hs\n      have hp1 : 1 < p := prime_one_lt p hp\n      omega\n    · omega\n  · omega",
+        "· exact nat_lt_succ_sqrt_sq p"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact ⟨by\n  have hle : (Nat.sqrt p) ^ 2 ≤ p := nat_sqrt_sq_le p\n  by_cases heq : (Nat.sqrt p) ^ 2 = p\n  · exfalso\n    have hdvd : Nat.sqrt p ∣ p := ⟨Nat.sqrt p, by calc p = (Nat.sqrt p) ^ 2 := by rw [heq]\n      _ = Nat.sqrt p * Nat.sqrt p := by ring⟩\n    have h1lt : 1 < p := prime_one_lt p hp\n    have hlt : Nat.sqrt p < p := nat_sqrt_lt_self p h1lt\n    rcases prime_dvd_eq_one_or_self p (Nat.sqrt p) hp hdvd with h1 | hp'\n    · rw [h1] at heq; omega\n    · omega\n  · omega, nat_lt_succ_sqrt_sq p⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "constructor"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (weak inequality only)",
+      "steps": [
+        "constructor",
+        "· exact nat_sqrt_sq_le p",
+        "· exact nat_lt_succ_sqrt_sq p"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "raw Mathlib theorem not unlocked",
+      "steps": [
+        "constructor",
+        "· have hle : (Nat.sqrt p) ^ 2 ≤ p := Nat.sqrt_le' p\n  by_cases heq : (Nat.sqrt p) ^ 2 = p\n  · exfalso\n    have hdvd : Nat.sqrt p ∣ p := ⟨Nat.sqrt p, by calc p = (Nat.sqrt p) ^ 2 := by rw [heq]\n      _ = Nat.sqrt p * Nat.sqrt p := by ring⟩\n    have h1lt : 1 < p := prime_one_lt p hp\n    have hlt : Nat.sqrt p < p := nat_sqrt_lt_self p h1lt\n    rcases prime_dvd_eq_one_or_self p (Nat.sqrt p) hp hdvd with h1 | hp'\n    · rw [h1] at heq; omega\n    · omega\n  · omega",
+        "· exact Nat.lt_succ_sqrt' p"
+      ],
+      "expect": "error",
+      "rejects": "Nat.sqrt_le'"
+    },
+    {
+      "name": "own statement rejected",
+      "steps": [
+        "exact primeBetweenSquares p hp"
+      ],
+      "expect": "error",
+      "rejects": "primeBetweenSquares"
+    }
+  ]
+}

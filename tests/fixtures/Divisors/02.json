@@ -1,0 +1,16 @@
+{
+ "world": "Divisors", "level": 2, "statement": "NTGame.chainDivisor",
+ "positive": [
+  {"name": "reference (calc)", "steps": ["obtain ⟨t, ht⟩ := hab", "obtain ⟨u, hu⟩ := hbc", "have hc : c = a * (t * u) := calc\n  c = b * u := hu\n  _ = (a * t) * u := by rw [ht]\n  _ = a * (t * u) := Nat.mul_assoc a t u", "exact ⟨t * u, hc⟩"]},
+  {"name": "rewrite then associativity", "steps": ["obtain ⟨t, ht⟩ := hab", "obtain ⟨u, hu⟩ := hbc", "rw [hu, ht]", "exact ⟨t * u, Nat.mul_assoc a t u⟩"]},
+  {"name": "use then rewrite", "steps": ["obtain ⟨t, ht⟩ := hab", "obtain ⟨u, hu⟩ := hbc", "use t * u", "rw [hu, ht, Nat.mul_assoc]"]}
+ ],
+ "negative": [
+  {"name": "unfinished", "steps": ["obtain ⟨t, ht⟩ := hab", "obtain ⟨u, hu⟩ := hbc", "use t * u"], "expect": "incomplete"},
+  {"name": "wrong witness", "steps": ["obtain ⟨t, ht⟩ := hab", "obtain ⟨u, hu⟩ := hbc", "rw [hu, ht]", "exact ⟨t + u, Nat.mul_assoc a t u⟩"], "expect": "error"}
+ ],
+ "spoilers": [
+  {"name": "library transitivity", "steps": ["exact Nat.dvd_trans hab hbc"], "expect": "error", "rejects": "Nat.dvd_trans"},
+  {"name": "own statement", "steps": ["exact chainDivisor a b c hab hbc"], "expect": "error", "rejects": "chainDivisor"}
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "world": "Triples",
+  "level": 6,
+  "statement": "NTGame.makeTriangle",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "obtain ⟨hk, hkm, hcop, hpar⟩ := h",
+        "have hkle : k ^ 2 ≤ m ^ 2 := sq_le_sq_of_le k m (by omega)",
+        "have hsq : (m ^ 2 - k ^ 2) ^ 2 + (2 * m * k) ^ 2 = (m ^ 2 + k ^ 2) ^ 2 := by\n  apply (natCast_inj_iff _ _).mp\n  push_cast [hkle]\n  ring",
+        "have hprim : (m ^ 2 - k ^ 2).Coprime (2 * m * k) := by\n  by_cases hg : Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k) = 1\n  · exact hg\n  · exfalso\n    have h2mk : 0 < 2 * m * k := by nlinarith\n    have hpos : 0 < Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k) :=\n      gcd_pos_of_pos_right (m ^ 2 - k ^ 2) (2 * m * k) h2mk\n    have hgt : 1 < Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k) := by omega\n    obtain ⟨ℓ, hℓ, hℓg⟩ := primeFactor (Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k)) hgt\n    obtain ⟨hℓ1, hℓ2⟩ := (gcdTest ℓ (m ^ 2 - k ^ 2) (2 * m * k)).mp hℓg\n    have hℓne2 : ℓ ≠ 2 := by\n      intro h2\n      rw [h2] at hℓ1\n      have hmod0 : (m ^ 2 - k ^ 2) % 2 = 0 := mod_two_eq_zero_of_dvd_two (m ^ 2 - k ^ 2) hℓ1\n      have hm2 : m ^ 2 % 2 = m % 2 := nat_sq_mod_two m\n      have hk2 : k ^ 2 % 2 = k % 2 := nat_sq_mod_two k\n      have hsub : (m ^ 2 - k ^ 2) + k ^ 2 = m ^ 2 := by omega\n      have hsum : ((m ^ 2 - k ^ 2) + k ^ 2) % 2 =\n          ((m ^ 2 - k ^ 2) % 2 + k ^ 2 % 2) % 2 := nat_add_mod (m ^ 2 - k ^ 2) (k ^ 2) 2\n      rw [hsub] at hsum\n      omega\n    have hℓmk : ℓ ∣ m * k := by\n      rw [Nat.mul_assoc] at hℓ2\n      rcases euclidProduct ℓ 2 (m * k) hℓ hℓ2 with hℓd2 | hℓdmk\n      · exfalso\n        have hle2 : ℓ ≤ 2 := boundDivisor ℓ 2 (by omega) hℓd2\n        have hge2 : 2 ≤ ℓ := prime_two_le ℓ hℓ\n        omega\n      · exact hℓdmk\n    have hsub : (m ^ 2 - k ^ 2) + k ^ 2 = m ^ 2 := by omega\n    have hcast : ((m ^ 2 : ℕ) : ℤ) =\n        ((m ^ 2 - k ^ 2 : ℕ) : ℤ) + ((k ^ 2 : ℕ) : ℤ) := by\n      have htmp := natCast_add_eq (m ^ 2 - k ^ 2) (k ^ 2)\n      rw [hsub] at htmp\n      exact htmp\n    have hℓm_and_k : ℓ ∣ m ∧ ℓ ∣ k := by\n      rcases euclidProduct ℓ m k hℓ hℓmk with hℓm | hℓk\n      · have hℓm2 : ℓ ∣ m ^ 2 := chainDivisor ℓ m (m ^ 2) hℓm ⟨m, by ring⟩\n        have h1z : (ℓ : ℤ) ∣ ((m ^ 2 : ℕ) : ℤ) := (natCast_dvd_natCast_iff ℓ (m ^ 2)).mpr hℓm2\n        have h2z : (ℓ : ℤ) ∣ ((m ^ 2 - k ^ 2 : ℕ) : ℤ) :=\n          (natCast_dvd_natCast_iff ℓ (m ^ 2 - k ^ 2)).mpr hℓ1\n        have hkz : ((k ^ 2 : ℕ) : ℤ) =\n            1 * ((m ^ 2 : ℕ) : ℤ) + (-1) * ((m ^ 2 - k ^ 2 : ℕ) : ℤ) := by linarith\n        have hcomb := linearCombo (ℓ : ℤ) ((m ^ 2 : ℕ) : ℤ) ((m ^ 2 - k ^ 2 : ℕ) : ℤ) 1 (-1) h1z h2z\n        rw [← hkz] at hcomb\n        have hℓk2 : ℓ ∣ k * k := by\n          have h' : ℓ ∣ k ^ 2 := (natCast_dvd_natCast_iff ℓ (k ^ 2)).mp hcomb\n          have hkk : k ^ 2 = k * k := by ring\n          rw [hkk] at h'\n          exact h'\n        have hℓk : ℓ ∣ k := by\n          rcases euclidProduct ℓ k k hℓ hℓk2 with h1 | h1\n          · exact h1\n          · exact h1\n        exact ⟨hℓm, hℓk⟩\n      · have hℓk2 : ℓ ∣ k ^ 2 := chainDivisor ℓ k (k ^ 2) hℓk ⟨k, by ring⟩\n        have h1z : (ℓ : ℤ) ∣ ((m ^ 2 - k ^ 2 : ℕ) : ℤ) :=\n          (natCast_dvd_natCast_iff ℓ (m ^ 2 - k ^ 2)).mpr hℓ1\n        have h2z : (ℓ : ℤ) ∣ ((k ^ 2 : ℕ) : ℤ) := (natCast_dvd_natCast_iff ℓ (k ^ 2)).mpr hℓk2\n        have hmz : ((m ^ 2 : ℕ) : ℤ) =\n            1 * ((m ^ 2 - k ^ 2 : ℕ) : ℤ) + 1 * ((k ^ 2 : ℕ) : ℤ) := by linarith\n        have hcomb := linearCombo (ℓ : ℤ) ((m ^ 2 - k ^ 2 : ℕ) : ℤ) ((k ^ 2 : ℕ) : ℤ) 1 1 h1z h2z\n        rw [← hmz] at hcomb\n        have hℓm2 : ℓ ∣ m * m := by\n          have h' : ℓ ∣ m ^ 2 := (natCast_dvd_natCast_iff ℓ (m ^ 2)).mp hcomb\n          have hmm : m ^ 2 = m * m := by ring\n          rw [hmm] at h'\n          exact h'\n        have hℓm : ℓ ∣ m := by\n          rcases euclidProduct ℓ m m hℓ hℓm2 with h1 | h1\n          · exact h1\n          · exact h1\n        exact ⟨hℓm, hℓk⟩\n    have hℓ1' : ℓ ∣ 1 := by\n      have hℓmk_g : ℓ ∣ Nat.gcd m k := (gcdTest ℓ m k).mpr hℓm_and_k\n      rw [hcop] at hℓmk_g\n      exact hℓmk_g\n    have hℓeq1 : ℓ = 1 := (natUnit ℓ).mp hℓ1'\n    have hℓge2 : 2 ≤ ℓ := prime_two_le ℓ hℓ\n    omega",
+        "exact ⟨hsq, hprim⟩"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "rcases h with ⟨k_pos, k_lt_m, cop, par⟩",
+        "have le_sq : k ^ 2 ≤ m ^ 2 := sq_le_sq_of_le k m (by omega)",
+        "constructor",
+        "· apply (natCast_inj_iff _ _).mp\n  push_cast [le_sq]\n  ring",
+        "· by_cases g1 : Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k) = 1\n  · exact g1\n  · exfalso\n    have pos_leg : 0 < 2 * m * k := by nlinarith\n    have gpos := gcd_pos_of_pos_right (m ^ 2 - k ^ 2) (2 * m * k) pos_leg\n    have ggt : 1 < Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k) := by omega\n    obtain ⟨q, hq, hqg⟩ := primeFactor (Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k)) ggt\n    obtain ⟨q1, q2⟩ := (gcdTest q (m ^ 2 - k ^ 2) (2 * m * k)).mp hqg\n    have qne2 : q ≠ 2 := by\n      intro eq2\n      rw [eq2] at q1\n      have m0 := mod_two_eq_zero_of_dvd_two (m ^ 2 - k ^ 2) q1\n      have sm := nat_sq_mod_two m\n      have sk := nat_sq_mod_two k\n      have hsub : (m ^ 2 - k ^ 2) + k ^ 2 = m ^ 2 := by omega\n      have hsum := nat_add_mod (m ^ 2 - k ^ 2) (k ^ 2) 2\n      rw [hsub] at hsum\n      omega\n    have qmk : q ∣ m * k := by\n      rw [Nat.mul_assoc] at q2\n      rcases euclidProduct q 2 (m * k) hq q2 with qd2 | qdmk\n      · exfalso\n        have le2 := boundDivisor q 2 (by omega) qd2\n        have ge2 := prime_two_le q hq\n        omega\n      · exact qdmk\n    have hsub : (m ^ 2 - k ^ 2) + k ^ 2 = m ^ 2 := by omega\n    have hcast : ((m ^ 2 : ℕ) : ℤ) = ((m ^ 2 - k ^ 2 : ℕ) : ℤ) + ((k ^ 2 : ℕ) : ℤ) := by\n      have ht := natCast_add_eq (m ^ 2 - k ^ 2) (k ^ 2)\n      rw [hsub] at ht\n      exact ht\n    have both : q ∣ m ∧ q ∣ k := by\n      rcases euclidProduct q m k hq qmk with qm | qk\n      · have qm2 := chainDivisor q m (m ^ 2) qm ⟨m, by ring⟩\n        have h1z := (natCast_dvd_natCast_iff q (m ^ 2)).mpr qm2\n        have h2z := (natCast_dvd_natCast_iff q (m ^ 2 - k ^ 2)).mpr q1\n        have hkz : ((k ^ 2 : ℕ) : ℤ) = 1 * ((m ^ 2 : ℕ) : ℤ) + (-1) * ((m ^ 2 - k ^ 2 : ℕ) : ℤ) := by linarith\n        have hc := linearCombo (q : ℤ) ((m ^ 2 : ℕ) : ℤ) ((m ^ 2 - k ^ 2 : ℕ) : ℤ) 1 (-1) h1z h2z\n        rw [← hkz] at hc\n        have qk2 : q ∣ k * k := by\n          have h' := (natCast_dvd_natCast_iff q (k ^ 2)).mp hc\n          have hkk : k ^ 2 = k * k := by ring\n          rw [hkk] at h'\n          exact h'\n        have qk : q ∣ k := by\n          rcases euclidProduct q k k hq qk2 with a | a\n          · exact a\n          · exact a\n        exact ⟨qm, qk⟩\n      · have qk2 := chainDivisor q k (k ^ 2) qk ⟨k, by ring⟩\n        have h1z := (natCast_dvd_natCast_iff q (m ^ 2 - k ^ 2)).mpr q1\n        have h2z := (natCast_dvd_natCast_iff q (k ^ 2)).mpr qk2\n        have hmz : ((m ^ 2 : ℕ) : ℤ) = 1 * ((m ^ 2 - k ^ 2 : ℕ) : ℤ) + 1 * ((k ^ 2 : ℕ) : ℤ) := by linarith\n        have hc := linearCombo (q : ℤ) ((m ^ 2 - k ^ 2 : ℕ) : ℤ) ((k ^ 2 : ℕ) : ℤ) 1 1 h1z h2z\n        rw [← hmz] at hc\n        have qm2 : q ∣ m * m := by\n          have h' := (natCast_dvd_natCast_iff q (m ^ 2)).mp hc\n          have hmm : m ^ 2 = m * m := by ring\n          rw [hmm] at h'\n          exact h'\n        have qm : q ∣ m := by\n          rcases euclidProduct q m m hq qm2 with a | a\n          · exact a\n          · exact a\n        exact ⟨qm, qk⟩\n    have q1' : q ∣ 1 := by\n      have qg := (gcdTest q m k).mpr both\n      rw [cop] at qg\n      exact qg\n    have qe := (natUnit q).mp q1'\n    have qge2 := prime_two_le q hq\n    omega"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "obtain ⟨hk, hkm, hcop, hpar⟩ := h",
+        "have hkle : k ^ 2 ≤ m ^ 2 := sq_le_sq_of_le k m (by omega)",
+        "constructor",
+        "· apply (natCast_inj_iff _ _).mp\n  push_cast [hkle]\n  ring"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "constructor",
+        "· ring"
+      ],
+      "expect": "error"
+    },
+    {
+      "name": "Nat.Prime.dvd_mul refused by inventory (script does not prove the level unrestricted)",
+      "steps": [
+        "obtain ⟨hk, hkm, hcop, hpar⟩ := h",
+        "have hkle : k ^ 2 ≤ m ^ 2 := sq_le_sq_of_le k m (by omega)",
+        "have hsq : (m ^ 2 - k ^ 2) ^ 2 + (2 * m * k) ^ 2 = (m ^ 2 + k ^ 2) ^ 2 := by\n  apply (natCast_inj_iff _ _).mp; push_cast [hkle]; ring",
+        "have hprim : (m ^ 2 - k ^ 2).Coprime (2 * m * k) := by\n  by_cases hg : Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k) = 1\n  · exact hg\n  · exfalso\n    have h2mk : 0 < 2 * m * k := by nlinarith\n    have hpos := gcd_pos_of_pos_right (m ^ 2 - k ^ 2) (2 * m * k) h2mk\n    have hgt : 1 < Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k) := by omega\n    obtain ⟨ℓ, hℓ, hℓg⟩ := primeFactor (Nat.gcd (m ^ 2 - k ^ 2) (2 * m * k)) hgt\n    obtain ⟨hℓ1, hℓ2⟩ := (gcdTest ℓ (m ^ 2 - k ^ 2) (2 * m * k)).mp hℓg\n    have hℓne2 : ℓ ≠ 2 := by\n      intro h2; rw [h2] at hℓ1\n      have hmod0 := mod_two_eq_zero_of_dvd_two (m ^ 2 - k ^ 2) hℓ1\n      have hm2 := nat_sq_mod_two m; have hk2 := nat_sq_mod_two k\n      have hsub : (m ^ 2 - k ^ 2) + k ^ 2 = m ^ 2 := by omega\n      have hsum := nat_add_mod (m ^ 2 - k ^ 2) (k ^ 2) 2; rw [hsub] at hsum; omega\n    have hℓmk : ℓ ∣ m * k := by\n      rw [Nat.mul_assoc] at hℓ2\n      rcases (Nat.Prime.dvd_mul hℓ).mp hℓ2 with hℓd2 | hℓdmk\n      · exfalso; have hle2 := boundDivisor ℓ 2 (by omega) hℓd2; have hge2 := prime_two_le ℓ hℓ; omega\n      · exact hℓdmk\n    have hsub : (m ^ 2 - k ^ 2) + k ^ 2 = m ^ 2 := by omega\n    have hcast : ((m ^ 2 : ℕ) : ℤ) = ((m ^ 2 - k ^ 2 : ℕ) : ℤ) + ((k ^ 2 : ℕ) : ℤ) := by\n      have htmp := natCast_add_eq (m ^ 2 - k ^ 2) (k ^ 2); rw [hsub] at htmp; exact htmp\n    have hℓm_and_k : ℓ ∣ m ∧ ℓ ∣ k := by\n      rcases (Nat.Prime.dvd_mul hℓ).mp hℓmk with hℓm | hℓk\n      · have hℓm2 := chainDivisor ℓ m (m ^ 2) hℓm ⟨m, by ring⟩\n        have h1z := (natCast_dvd_natCast_iff ℓ (m ^ 2)).mpr hℓm2\n        have h2z := (natCast_dvd_natCast_iff ℓ (m ^ 2 - k ^ 2)).mpr hℓ1\n        have hkz : ((k ^ 2 : ℕ) : ℤ) = 1 * ((m ^ 2 : ℕ) : ℤ) + (-1) * ((m ^ 2 - k ^ 2 : ℕ) : ℤ) := by linarith\n        have hcomb := linearCombo (ℓ : ℤ) ((m ^ 2 : ℕ) : ℤ) ((m ^ 2 - k ^ 2 : ℕ) : ℤ) 1 (-1) h1z h2z\n        rw [← hkz] at hcomb\n        have hℓk2 : ℓ ∣ k * k := by\n          have h' := (natCast_dvd_natCast_iff ℓ (k ^ 2)).mp hcomb; have hkk : k ^ 2 = k * k := by ring; rw [hkk] at h'; exact h'\n        have hℓk : ℓ ∣ k := by rcases (Nat.Prime.dvd_mul hℓ).mp hℓk2 with h1 | h1; exact h1; exact h1\n        exact ⟨hℓm, hℓk⟩\n      · have hℓk2 := chainDivisor ℓ k (k ^ 2) hℓk ⟨k, by ring⟩\n        have h1z := (natCast_dvd_natCast_iff ℓ (m ^ 2 - k ^ 2)).mpr hℓ1\n        have h2z := (natCast_dvd_natCast_iff ℓ (k ^ 2)).mpr hℓk2\n        have hmz : ((m ^ 2 : ℕ) : ℤ) = 1 * ((m ^ 2 - k ^ 2 : ℕ) : ℤ) + 1 * ((k ^ 2 : ℕ) : ℤ) := by linarith\n        have hcomb := linearCombo (ℓ : ℤ) ((m ^ 2 - k ^ 2 : ℕ) : ℤ) ((k ^ 2 : ℕ) : ℤ) 1 1 h1z h2z\n        rw [← hmz] at hcomb\n        have hℓm2 : ℓ ∣ m * m := by\n          have h' := (natCast_dvd_natCast_iff ℓ (m ^ 2)).mp hcomb; have hmm : m ^ 2 = m * m := by ring; rw [hmm] at h'; exact h'\n        have hℓm : ℓ ∣ m := by rcases (Nat.Prime.dvd_mul hℓ).mp hℓm2 with h1 | h1; exact h1; exact h1\n        exact ⟨hℓm, hℓk⟩\n    have hℓ1' : ℓ ∣ 1 := by have hℓmk_g := (gcdTest ℓ m k).mpr hℓm_and_k; rw [hcop] at hℓmk_g; exact hℓmk_g\n    have hℓeq1 := (natUnit ℓ).mp hℓ1'\n    have hℓge2 := prime_two_le ℓ hℓ\n    omega",
+        "exact ⟨hsq, hprim⟩"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.makeTriangle m k h"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.makeTriangle"
+    }
+  ]
+}

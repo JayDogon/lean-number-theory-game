@@ -1,0 +1,72 @@
+{
+  "world": "Cox",
+  "level": 5,
+  "statement": "NTGame.cubeRootToMinusThree",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "letI : Fact p.Prime := ⟨hp⟩",
+        "have h3 : 3 ∣ p - 1 := ⟨(p - 1) / 3, by omega⟩",
+        "obtain ⟨u, hu⟩ := subperiod p 3 (by omega) h3",
+        "let w : ZMod p := (u : ZMod p)",
+        "have hw3 : w ^ 3 = 1 := by\n  have hu3 : u ^ 3 = 1 := by\n    rw [← hu]\n    exact pow_orderOf_eq_one_units p u\n  have hval : ((u ^ 3 : (ZMod p)ˣ) : ZMod p) = w ^ 3 := units_val_pow u 3\n  rw [← hval, hu3, units_val_one]",
+        "have hwne : w ≠ 1 := by\n  intro h1\n  have hpow1 : u ^ 1 = 1 := units_ext (by\n    rw [units_val_pow, units_val_one]\n    change w ^ 1 = 1\n    rw [h1]\n    ring)\n  have hle : orderOf u ≤ 1 := orderOf_le_of_pow_eq_one_units p u (by omega) hpow1\n  omega",
+        "have hcycl : w ^ 2 + w + 1 = 0 := by\n  have hfac : (w - 1) * (w ^ 2 + w + 1) = 0 := by\n    calc (w - 1) * (w ^ 2 + w + 1) = w ^ 3 - 1 := by ring\n      _ = 1 - 1 := by rw [hw3]\n      _ = 0 := by ring\n  rcases (zmod_mul_eq_zero_iff p (w - 1) (w ^ 2 + w + 1)).mp hfac with h0 | h0\n  · exfalso\n    apply hwne\n    calc w = (w - 1) + 1 := by ring\n      _ = 0 + 1 := by rw [h0]\n      _ = 1 := by ring\n  · exact h0",
+        "refine ⟨2 * w + 1, ?_⟩",
+        "calc (2 * w + 1) ^ 2 = 4 * (w ^ 2 + w + 1) - 3 := by ring\n  _ = 4 * 0 - 3 := by rw [hcycl]\n  _ = -((3 : ℤ) : ZMod p) := by push_cast; ring"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "letI : Fact p.Prime := ⟨hp⟩",
+        "obtain ⟨g, hg⟩ := subperiod p 3 (by omega) ⟨(p - 1) / 3, by omega⟩",
+        "let z : ZMod p := (g : ZMod p)",
+        "have z3 : z ^ 3 = 1 := by\n  have g3 : g ^ 3 = 1 := by rw [← hg]; exact pow_orderOf_eq_one_units p g\n  rw [← units_val_pow g 3, g3, units_val_one]",
+        "have zne : z ≠ 1 := by\n  intro eq1\n  have g1 : g ^ 1 = 1 := units_ext (by rw [units_val_pow, units_val_one]; change z ^ 1 = 1; rw [eq1]; ring)\n  have le1 := orderOf_le_of_pow_eq_one_units p g (by omega) g1\n  omega",
+        "have poly : z ^ 2 + z + 1 = 0 := by\n  have prod0 : (z - 1) * (z ^ 2 + z + 1) = 0 := by\n    calc (z - 1) * (z ^ 2 + z + 1) = z ^ 3 - 1 := by ring\n      _ = 1 - 1 := by rw [z3]\n      _ = 0 := by ring\n  rcases (zmod_mul_eq_zero_iff p (z - 1) (z ^ 2 + z + 1)).mp prod0 with h0 | h0\n  · exfalso; apply zne; calc z = (z - 1) + 1 := by ring\n      _ = 0 + 1 := by rw [h0]\n      _ = 1 := by ring\n  · exact h0",
+        "use 2 * z + 1",
+        "calc (2 * z + 1) ^ 2 = 4 * (z ^ 2 + z + 1) - 3 := by ring\n  _ = 4 * 0 - 3 := by rw [poly]\n  _ = -((3 : ℤ) : ZMod p) := by push_cast; ring"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "letI : Fact p.Prime := ⟨hp⟩",
+        "have h3 : 3 ∣ p - 1 := ⟨(p - 1) / 3, by omega⟩"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "use 1",
+        "ring"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "simp refused by inventory (script does not prove the level)",
+      "steps": [
+        "letI : Fact p.Prime := ⟨hp⟩",
+        "obtain ⟨u, hu⟩ := subperiod p 3 (by omega) ⟨(p - 1) / 3, by omega⟩",
+        "use 2 * (u : ZMod p) + 1",
+        "simp"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "self recursion",
+      "steps": [
+        "exact NTGame.cubeRootToMinusThree p hp hc"
+      ],
+      "expect": "error",
+      "rejects": "NTGame.cubeRootToMinusThree"
+    }
+  ]
+}

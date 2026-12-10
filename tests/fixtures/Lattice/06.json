@@ -1,0 +1,73 @@
+{
+  "world": "Lattice",
+  "level": 6,
+  "statement": "NTGame.twoSquaresFromRoot",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm2, hq⟩ := smallMultiple p hp 1 (by omega) h",
+        "have hm1 : m = 1 := by omega",
+        "refine ⟨a, b, ?_⟩",
+        "rw [hq, hm1]",
+        "ring"
+      ]
+    },
+    {
+      "name": "renamed hypotheses / alternate route",
+      "steps": [
+        "obtain ⟨x, y, mult, hpos, hlt, heq⟩ := smallMultiple p hp 1 (by norm_num) h",
+        "have h1 : mult = 1 := by omega",
+        "use x, y",
+        "rw [heq, h1]",
+        "linarith"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm2, hq⟩ := smallMultiple p hp 1 (by omega) h",
+        "exact ⟨a, b, by\n  have hm1 : m = 1 := by omega\n  rw [hq, hm1]\n  ring⟩"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm2, hq⟩ := smallMultiple p hp 1 (by omega) h",
+        "refine ⟨a, b, ?_⟩"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move (forgetting m = 1)",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm2, hq⟩ := smallMultiple p hp 1 (by omega) h",
+        "exact ⟨a, b, hq⟩"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "solver on open task",
+      "steps": [
+        "obtain ⟨a, b, m, hm0, hm2, hq⟩ := smallMultiple p hp 1 (by omega) h",
+        "have hm1 : m = 1 := by omega",
+        "refine ⟨a, b, ?_⟩",
+        "simp [hq, hm1]"
+      ],
+      "expect": "error",
+      "rejects": "simp"
+    },
+    {
+      "name": "own statement rejected",
+      "steps": [
+        "exact twoSquaresFromRoot p hp h"
+      ],
+      "expect": "error",
+      "rejects": "twoSquaresFromRoot"
+    }
+  ]
+}

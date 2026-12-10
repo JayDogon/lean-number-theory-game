@@ -1,0 +1,53 @@
+{
+  "world": "Clock",
+  "level": 2,
+  "statement": "NTGame.moveUnits",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "let e : (ZMod p)ˣ ≃ (ZMod p)ˣ :=\n  Equiv.mk (fun v => u * v) (fun v => u⁻¹ * v)\n    (fun v => units_inv_mul_cancel_left u v)\n    (fun v => units_mul_inv_cancel_left u v)",
+        "exact prod_reindex_equiv e (fun v => v)"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "let perm : (ZMod p)ˣ ≃ (ZMod p)ˣ :=\n  Equiv.mk (fun x => u * x) (fun x => u⁻¹ * x)\n    (fun x => units_inv_mul_cancel_left u x)\n    (fun x => units_mul_inv_cancel_left u x)",
+        "apply prod_reindex_equiv perm (fun y => y)"
+      ]
+    },
+    {
+      "name": "term proof",
+      "steps": [
+        "exact prod_reindex_equiv (Equiv.mk (fun v => u * v) (fun v => u⁻¹ * v) (fun v => units_inv_mul_cancel_left u v) (fun v => units_mul_inv_cancel_left u v)) (fun v => v)"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "let e : (ZMod p)ˣ ≃ (ZMod p)ˣ :=\n  Equiv.mk (fun v => u * v) (fun v => u⁻¹ * v)\n    (fun v => units_inv_mul_cancel_left u v)\n    (fun v => units_mul_inv_cancel_left u v)"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "rfl"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "direct mathlib Fintype.prod_equiv with Equiv.mulLeft",
+      "steps": [
+        "exact Fintype.prod_equiv (Equiv.mulLeft u) _ _ (fun _ => rfl)"
+      ],
+      "expect": "error",
+      "rejects": "Fintype.prod_equiv"
+    }
+  ]
+}

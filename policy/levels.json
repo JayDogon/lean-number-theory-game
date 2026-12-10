@@ -1,0 +1,171 @@
+{
+ "title": "The prime atlas",
+ "slug": "lean-number-theory-game",
+ "player_origin": "http://127.0.0.1:3000",
+ "forbidden": [
+  "useYesterday",
+  "Stub",
+  "sorry",
+  "Draft"
+ ],
+ "edges": [
+  [
+   "FirstSteps",
+   "Divisors"
+  ],
+  [
+   "Divisors",
+   "Euclid"
+  ],
+  [
+   "Euclid",
+   "Escape"
+  ],
+  [
+   "Euclid",
+   "Clock"
+  ],
+  [
+   "Escape",
+   "Progressions"
+  ],
+  [
+   "Clock",
+   "Progressions"
+  ],
+  [
+   "Euclid",
+   "Triples"
+  ],
+  [
+   "Clock",
+   "Lattice"
+  ],
+  [
+   "Triples",
+   "Lattice"
+  ],
+  [
+   "Lattice",
+   "Cox"
+  ]
+ ],
+ "worlds": [
+  {
+   "id": "FirstSteps",
+   "title": "First steps",
+   "levels": [
+    "NTGame.firstReflection",
+    "NTGame.readContext",
+    "NTGame.openArrow",
+    "NTGame.workBackward",
+    "NTGame.changeLabel",
+    "NTGame.packDivisor"
+   ]
+  },
+  {
+   "id": "Divisors",
+   "title": "The divisor workshop",
+   "levels": [
+    "NTGame.unpackDivisor",
+    "NTGame.chainDivisor",
+    "NTGame.twoSubtractions",
+    "NTGame.natUnit",
+    "NTGame.intUnits",
+    "NTGame.boundDivisor",
+    "NTGame.linearCombo"
+   ]
+  },
+  {
+   "id": "Euclid",
+   "title": "Euclid's engine",
+   "levels": [
+    "NTGame.gcdTest",
+    "NTGame.liftBezoutStep",
+    "NTGame.bezout",
+    "NTGame.cancelCoprime",
+    "NTGame.primeOrCoprime",
+    "NTGame.primeFactor",
+    "NTGame.euclidProduct"
+   ]
+  },
+  {
+   "id": "Escape",
+   "title": "Escape every bound",
+   "levels": [
+    "NTGame.inFactorial",
+    "NTGame.avoidOne",
+    "NTGame.factorialEscape",
+    "NTGame.largerPrime",
+    "NTGame.infinitelyMany"
+   ]
+  },
+  {
+   "id": "Clock",
+   "title": "The modular clock",
+   "levels": [
+    "NTGame.sameClock",
+    "NTGame.moveUnits",
+    "NTGame.fermat",
+    "NTGame.orderDivides",
+    "NTGame.onlySigns",
+    "NTGame.minusOneForcesFour",
+    "NTGame.subperiod",
+    "NTGame.minusOneClock"
+   ]
+  },
+  {
+   "id": "Progressions",
+   "title": "Primes with a return address",
+   "levels": [
+    "NTGame.minusProduct",
+    "NTGame.minusFactor",
+    "NTGame.newMinusFactor",
+    "NTGame.threeFour",
+    "NTGame.fiveSix",
+    "NTGame.oneFour"
+   ]
+  },
+  {
+   "id": "Triples",
+   "title": "The right triangle workshop",
+   "levels": [
+    "NTGame.squaresAtFour",
+    "NTGame.oppositeLegs",
+    "NTGame.splitHalves",
+    "NTGame.splitSquare",
+    "NTGame.readParameters",
+    "NTGame.makeTriangle",
+    "NTGame.composeNorms",
+    "NTGame.primitiveTriples"
+   ]
+  },
+  {
+   "id": "Lattice",
+   "title": "One collision, two squares",
+   "levels": [
+    "NTGame.primeBetweenSquares",
+    "NTGame.boxCollision",
+    "NTGame.shortVector",
+    "NTGame.rootDividesNorm",
+    "NTGame.smallMultiple",
+    "NTGame.twoSquaresFromRoot",
+    "NTGame.twoSquaresPrime"
+   ]
+  },
+  {
+   "id": "Cox",
+   "title": "Cox's two doors",
+   "levels": [
+    "NTGame.countNegTwo",
+    "NTGame.negTwoRoot",
+    "NTGame.halveTwoNorm",
+    "NTGame.primeFormTwo",
+    "NTGame.cubeRootToMinusThree",
+    "NTGame.removeThreeNorm",
+    "NTGame.threeFromRoot",
+    "NTGame.primeFormThree"
+   ]
+  }
+ ]
+}

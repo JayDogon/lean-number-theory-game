@@ -1,0 +1,76 @@
+{
+ "world": "FirstSteps",
+ "level": 6,
+ "statement": "NTGame.packDivisor",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "exact ⟨k, h⟩"
+   ]
+  },
+  {
+   "name": "use",
+   "steps": [
+    "use k"
+   ]
+  },
+  {
+   "name": "refine then exact",
+   "steps": [
+    "refine ⟨k, ?_⟩",
+    "exact h"
+   ]
+  },
+  {
+   "name": "rewrite then witness",
+   "steps": [
+    "rw [h]",
+    "exact ⟨k, rfl⟩"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "open hole",
+   "steps": [
+    "refine ⟨k, ?_⟩"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong witness",
+   "steps": [
+    "exact ⟨a, h⟩"
+   ],
+   "expect": "error"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "core library lemma after rw",
+   "steps": [
+    "rw [h]",
+    "exact Nat.dvd_mul_right a k"
+   ],
+   "expect": "error",
+   "rejects": "Nat.dvd_mul_right"
+  },
+  {
+   "name": "simp",
+   "steps": [
+    "simp [h, Nat.dvd_mul_right]"
+   ],
+   "expect": "error",
+   "rejects": "simp"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact packDivisor a b k h"
+   ],
+   "expect": "error",
+   "rejects": "packDivisor"
+  }
+ ]
+}

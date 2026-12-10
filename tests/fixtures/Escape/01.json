@@ -1,0 +1,53 @@
+{
+ "world": "Escape",
+ "level": 1,
+ "statement": "NTGame.inFactorial",
+ "positive": [
+  {
+   "name": "reference",
+   "steps": [
+    "induction n with\n| zero =>\n  exfalso\n  omega\n| succ n ih =>\n  rw [Nat.factorial_succ]\n  by_cases hdn : d = n + 1\n  · rw [hdn]\n    exact ⟨Nat.factorial n, rfl⟩\n  · obtain ⟨k, hk⟩ := ih (by omega)\n    exact ⟨(n + 1) * k, by rw [hk]; ring⟩"
+   ]
+  },
+  {
+   "name": "use in the inductive step",
+   "steps": [
+    "induction n with\n| zero => omega\n| succ m ih =>\n  rw [Nat.factorial_succ]\n  by_cases hdm : d = m + 1\n  · use Nat.factorial m\n    rw [hdm]\n  · have hle : d ≤ m := by omega\n    obtain ⟨k, hk⟩ := ih hle\n    use (m + 1) * k\n    rw [hk]\n    ring"
+   ]
+  }
+ ],
+ "negative": [
+  {
+   "name": "base case only",
+   "steps": [
+    "induction n with\n| zero =>\n  exfalso\n  omega\n| succ n ih =>\n  rw [Nat.factorial_succ]"
+   ],
+   "expect": "incomplete"
+  },
+  {
+   "name": "wrong witness",
+   "steps": [
+    "induction n with\n| zero =>\n  exfalso\n  omega\n| succ n ih =>\n  rw [Nat.factorial_succ]\n  by_cases hdn : d = n + 1\n  · rw [hdn]\n    exact ⟨Nat.factorial n, rfl⟩\n  · obtain ⟨k, hk⟩ := ih (by omega)\n    exact ⟨k, by rw [hk]; ring⟩"
+   ],
+   "expect": "incomplete"
+  }
+ ],
+ "spoilers": [
+  {
+   "name": "Nat.dvd_factorial",
+   "steps": [
+    "exact Nat.dvd_factorial hd h"
+   ],
+   "expect": "error",
+   "rejects": "Nat.dvd_factorial"
+  },
+  {
+   "name": "own statement",
+   "steps": [
+    "exact inFactorial d n hd h"
+   ],
+   "expect": "error",
+   "rejects": "inFactorial"
+  }
+ ]
+}

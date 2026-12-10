@@ -1,0 +1,68 @@
+{
+  "world": "Escape",
+  "level": 5,
+  "statement": "NTGame.infinitelyMany",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "intro hfin",
+        "obtain ⟨N, hN⟩ := finite_bounded {p : ℕ | p.Prime} hfin",
+        "obtain ⟨p, hNp, hp⟩ := largerPrime N",
+        "have hle := hN p hp",
+        "omega"
+      ]
+    },
+    {
+      "name": "explicit membership",
+      "steps": [
+        "intro hfin",
+        "obtain ⟨N, hN⟩ := finite_bounded {p : ℕ | p.Prime} hfin",
+        "obtain ⟨p, hNp, hp⟩ := largerPrime N",
+        "have hmem : p ∈ {q : ℕ | q.Prime} := hp",
+        "have hle : p ≤ N := hN p hmem",
+        "omega"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "no contradiction yet",
+      "steps": [
+        "intro hfin",
+        "obtain ⟨N, hN⟩ := finite_bounded {p : ℕ | p.Prime} hfin",
+        "obtain ⟨p, hNp, hp⟩ := largerPrime N"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "bound used on the wrong number",
+      "steps": [
+        "intro hfin",
+        "obtain ⟨N, hN⟩ := finite_bounded {p : ℕ | p.Prime} hfin",
+        "obtain ⟨p, hNp, hp⟩ := largerPrime N",
+        "have hle := hN N hp",
+        "omega"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "own statement",
+      "steps": [
+        "exact infinitelyMany"
+      ],
+      "expect": "error",
+      "rejects": "infinitelyMany"
+    }
+  ],
+  "barriers": [
+    {
+      "name": "Nat.infinite_setOf_prime",
+      "steps": [
+        "exact Nat.infinite_setOf_prime"
+      ]
+    }
+  ]
+}

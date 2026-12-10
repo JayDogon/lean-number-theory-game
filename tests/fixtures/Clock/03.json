@@ -1,0 +1,58 @@
+{
+  "world": "Clock",
+  "level": 3,
+  "statement": "NTGame.fermat",
+  "positive": [
+    {
+      "name": "reference",
+      "steps": [
+        "let u : (ZMod p)ˣ := Units.mk0 a ha",
+        "have hmove : (∏ v : (ZMod p)ˣ, u * v) = ∏ v : (ZMod p)ˣ, v := moveUnits p u",
+        "rw [prod_mul_distrib_univ, prod_const_univ, zmod_card_units] at hmove",
+        "have hu : u ^ (p - 1) = 1 := by\n  apply units_mul_right_cancel (c := ∏ v : (ZMod p)ˣ, v)\n  rw [one_mul]\n  exact hmove",
+        "have hval : ((u ^ (p - 1) : (ZMod p)ˣ) : ZMod p) = ((1 : (ZMod p)ˣ) : ZMod p) :=\n  congrArg (fun x : (ZMod p)ˣ => (x : ZMod p)) hu",
+        "rw [units_val_pow, units_val_mk0, units_val_one] at hval",
+        "exact hval"
+      ]
+    },
+    {
+      "name": "renamed variables / alternate",
+      "steps": [
+        "let w : (ZMod p)ˣ := Units.mk0 a ha",
+        "have hperm := moveUnits p w",
+        "rw [prod_mul_distrib_univ, prod_const_univ, zmod_card_units] at hperm",
+        "have hw : w ^ (p - 1) = 1 := by\n  apply units_mul_right_cancel (c := ∏ y : (ZMod p)ˣ, y)\n  rw [one_mul]\n  exact hperm",
+        "have hproj := congrArg (fun z : (ZMod p)ˣ => (z : ZMod p)) hw",
+        "rw [units_val_pow, units_val_mk0, units_val_one] at hproj",
+        "exact hproj"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "name": "unfinished",
+      "steps": [
+        "let u : (ZMod p)ˣ := Units.mk0 a ha",
+        "have hmove := moveUnits p u"
+      ],
+      "expect": "incomplete"
+    },
+    {
+      "name": "wrong move",
+      "steps": [
+        "rfl"
+      ],
+      "expect": "error"
+    }
+  ],
+  "spoilers": [
+    {
+      "name": "packaged ZMod FLT",
+      "steps": [
+        "exact ZMod.pow_card_sub_one_eq_one ha"
+      ],
+      "expect": "error",
+      "rejects": "ZMod.pow_card_sub_one_eq_one"
+    }
+  ]
+}
